@@ -5,69 +5,116 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>أُفُق | منصة أريج التعليمية</title>
 <style>
-  body { font-family: Tahoma, Arial, sans-serif; background: #eef2ff; margin: 0; padding: 20px; text-align: center; color: #1e293b; }
-  .box { background: white; max-width: 480px; margin: 30px auto; padding: 30px 20px; border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
-  h1 { color: #4338ca; font-size: 24px; margin-bottom: 10px; }
-  p { color: #64748b; font-size: 15px; margin-bottom: 20px; }
-  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 10px; }
+  body { font-family: Tahoma, Arial, sans-serif; background: #eef2ff; margin: 0; padding: 15px; text-align: center; color: #1e293b; }
+  .box { background: white; max-width: 520px; margin: 20px auto; padding: 25px 18px; border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
+  h1 { color: #4338ca; font-size: 22px; margin-bottom: 8px; }
+  p { color: #64748b; font-size: 14px; margin-bottom: 18px; }
+  .badge { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 5px 14px; border-radius: 20px; font-size: 13px; font-weight: bold; margin: 10px 0; }
   input { width: 85%; padding: 12px; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 16px; text-align: center; margin-bottom: 15px; }
-  .btn { background: #4338ca; color: white; border: none; padding: 12px 25px; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; width: 90%; margin: 6px 0; display: inline-block; }
-  .btn-sub { background: #f8fafc; color: #1e293b; border: 1px solid #cbd5e1; text-align: right; padding-right: 20px; }
-  .btn-spec { background: #fefce8; color: #854d0e; border: 1px solid #fde047; text-align: right; padding-right: 20px; }
+  .btn { background: #4338ca; color: white; border: none; padding: 12px 20px; border-radius: 12px; font-size: 15px; font-weight: bold; cursor: pointer; width: 92%; margin: 5px 0; display: inline-block; }
+  .btn-sub { background: #f8fafc; color: #1e293b; border: 1px solid #cbd5e1; text-align: right; padding-right: 18px; }
+  .btn-spec { background: #fefce8; color: #854d0e; border: 1px solid #fde047; text-align: right; padding-right: 18px; }
   .btn-back { background: #94a3b8; font-size: 14px; width: auto; padding: 8px 20px; margin-top: 15px; }
   .hide { display: none; }
-  .footer { margin-top: 30px; font-size: 13px; color: #64748b; }
+  .video-box { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; margin: 15px 0; background: #000; }
+  .video-box iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+  .quiz-card { background: #f8fafc; padding: 15px; border-radius: 12px; text-align: right; margin-bottom: 12px; border: 1px solid #e2e8f0; }
+  .opt-btn { display: block; width: 100%; text-align: right; background: white; border: 1px solid #cbd5e1; padding: 10px; border-radius: 8px; margin-top: 6px; cursor: pointer; font-size: 14px; }
+  .opt-btn:hover { background: #eef2ff; border-color: #4338ca; }
+  .footer { margin-top: 25px; font-size: 13px; color: #64748b; }
 </style>
 </head>
 <body>
 
+<!-- 1. شاشة البداية -->
 <div id="p1" class="box">
   <h1>أهلاً بك في منصة أُفُق ✨</h1>
-  <p>منهج الصف الثاني الثانوي (نظام البكالوريا المصرية) — اكتب اسمك للبدء</p>
+  <p>منهج الصف الثاني الثانوي (البكالوريا المصرية) — اكتب اسمك للبدء</p>
   <input type="text" id="uname" placeholder="اكتب اسمك هنا...">
-  <button class="btn" onclick="go2()">ابدأ الآن 🚀</button>
+  <button class="btn" onclick="go2()">ابدأ رحلتك الآن 🚀</button>
 </div>
 
+<!-- 2. اختيار المسار -->
 <div id="p2" class="box hide">
   <h1 id="hi">مرحباً بك!</h1>
-  <p>اختر مسارك الدراسي في تانية ثانوي (بكالوريا):</p>
+  <p>اختر مسارك في تانية ثانوي (بكالوريا):</p>
   <button class="btn btn-sub" onclick="go3('الطب وعلوم الحياة 🧬')">الطب وعلوم الحياة 🧬</button>
   <button class="btn btn-sub" onclick="go3('الهندسة وعلوم الحاسب 💻')">الهندسة وعلوم الحاسب 💻</button>
   <button class="btn btn-sub" onclick="go3('الأعمال 📊')">الأعمال 📊</button>
   <button class="btn btn-sub" onclick="go3('الآداب والفنون 📚')">الآداب والفنون 📚</button>
   <br>
-  <button class="btn btn-back" onclick="show('p1')">رجوع</button>
+  <button class="btn btn-back" onclick="show('p1')">تغيير الاسم</button>
 </div>
 
+<!-- 3. عرض المواد -->
 <div id="p3" class="box hide">
   <h1 id="trackName">المواد المقررة</h1>
-  <span class="tag">المواد الأساسية المشتركة</span>
+  <div class="badge">أولاً: المواد الأساسية (إجباري لكل الطلاب)</div>
   <div id="commonList"></div>
-  <br>
-  <span class="tag" style="background:#fef9c3; color:#854d0e;">مواد التخصص (تختار مادة واحدة)</span>
+  <div class="badge" style="background:#fef9c3; color:#854d0e;">ثانياً: مادة التخصص (اختر مادة واحدة فقط)</div>
   <div id="specList"></div>
   <button class="btn btn-back" onclick="show('p2')">رجوع للمسارات</button>
 </div>
 
+<!-- 4. صفحة المادة (فيديوهات + اختبارات) -->
 <div id="p4" class="box hide">
   <h1 id="subName">المادة</h1>
-  <p>📌 محتوى المنهج والمراجعات:</p>
-  <button class="btn" onclick="alert('أحسنت! إجابتك صحيحة 🎉')">اختبار تفاعلي سريع (اضغط للتجربة)</button>
-  <br>
+  <p>شاهد فيديو الشرح ثم اختبر نفسك بالأسفل 👇</p>
+  
+  <!-- قسم الفيديو -->
+  <div class="badge">🎥 فيديو الشرح</div>
+  <div class="video-box">
+    <iframe id="lessonVideo" src="" allowfullscreen></iframe>
+  </div>
+
+  <!-- قسم الاختبار -->
+  <div class="badge" style="background:#dcfce7; color:#166534;">📝 اختبار تفاعلي سريع</div>
+  <div id="quizContainer"></div>
+
   <button class="btn btn-back" onclick="show('p3')">رجوع للمواد</button>
 </div>
 
 <div class="footer">© 2026 — منصة أُفُق — إعداد وتطوير: <b>أريج</b></div>
 
 <script>
-  const commonSubjects = ['📘 اللغة العربية', '🌍 اللغة الأجنبية الأولى', '🏛️ التاريخ'];
-  const extraSubjects = ['🕌 التربية الدينية (خارج المجموع)', '💰 الثقافة المالية (خارج المجموع)'];
-  
+  // ==========================================
+  // هنا تقدرين تعدلين روابط الفيديوهات والأسئلة لكل مادة بسهولة
+  // ==========================================
+  const lessonsDB = {
+    '📘 اللغة العربية': {
+      video: 'https://youtube.com', // حطي رابط يوتيوب Embed هنا
+      quiz: [
+        { q: 'س1: ما مرادف كلمة "الأُفُق"؟', opts: ['منتهى ما يدركه البصر', 'باطن الأرض', 'قمة الجبل'], ans: 0 },
+        { q: 'س2: من عوامل نهضة الأدب في العصر الحديث؟', opts: ['الطباعة والصحافة', 'العزلة التامة', 'ترك الترجمة'], ans: 0 }
+      ]
+    },
+    '🌍 اللغة الأجنبية الأولى': {
+      video: 'https://youtube.com',
+      quiz: [
+        { q: 'Q1: She _____ to school every day.', opts: ['go', 'goes', 'going'], ans: 1 }
+      ]
+    },
+    '🏛️ التاريخ المصري': {
+      video: 'https://youtube.com',
+      quiz: [
+        { q: 'س1: متى تولى محمد علي حكم مصر؟', opts: ['1805 م', '1798 م', '1882 م'], ans: 0 }
+      ]
+    }
+    // أي مادة تانية مش مضافة فوق هيظهرلها فيديو واختبار افتراضي تلقائياً
+  };
+
+  const commonSubjects = [
+    '📘 اللغة العربية',
+    '🌍 اللغة الأجنبية الأولى',
+    '🏛️ التاريخ المصري',
+    '🕌 التربية الدينية (خارج المجموع)'
+  ];
+
   const specData = {
-    'الطب وعلوم الحياة 🧬': ['⚡ الفيزياء (تخصص)', '📐 الرياضيات (تخصص)'],
-    'الهندسة وعلوم الحاسب 💻': ['🧪 الكيمياء (تخصص)', '💻 البرمجة والذكاء الاصطناعي (تخصص)'],
-    'الأعمال 📊': ['🧾 المحاسبة (تخصص)', '💼 إدارة الأعمال (تخصص)'],
-    'الآداب والفنون 📚': ['🧠 علم النفس (تخصص)', '🗣️ اللغة الأجنبية الثانية (تخصص)']
+    'الطب وعلوم الحياة 🧬': ['⚡ الفيزياء', '📐 الرياضيات'],
+    'الهندسة وعلوم الحاسب 💻': ['🧪 الكيمياء', '💻 البرمجة والذكاء الاصطناعي'],
+    'الأعمال 📊': ['🧾 المحاسبة', '💼 إدارة الأعمال'],
+    'الآداب والفنون 📚': ['🧠 علم النفس', '🗣️ اللغة الأجنبية الثانية']
   };
 
   function show(id) {
@@ -87,11 +134,11 @@
     
     let cBox = document.getElementById('commonList');
     cBox.innerHTML = '';
-    [...commonSubjects, ...extraSubjects].forEach(m => {
+    commonSubjects.forEach(m => {
       let b = document.createElement('button');
       b.className = 'btn btn-sub';
       b.innerText = m;
-      b.onclick = () => { document.getElementById('subName').innerText = m; show('p4'); };
+      b.onclick = () => openSubject(m);
       cBox.appendChild(b);
     });
 
@@ -101,11 +148,53 @@
       let b = document.createElement('button');
       b.className = 'btn btn-spec';
       b.innerText = m;
-      b.onclick = () => { document.getElementById('subName').innerText = m; show('p4'); };
+      b.onclick = () => openSubject(m);
       sBox.appendChild(b);
     });
 
     show('p3');
+  }
+
+  function openSubject(sub) {
+    document.getElementById('subName').innerText = sub;
+    
+    // جلب بيانات المادة أو استخدام بيانات تجريبية
+    const content = lessonsDB[sub] || {
+      video: 'https://youtube.com',
+      quiz: [
+        { q: 'سؤال تجريبي في ' + sub + ': هل أنت مستعد للتفوق؟', opts: ['نعم بالتأكيد!', 'سأبدأ الآن'], ans: 0 }
+      ]
+    };
+
+    document.getElementById('lessonVideo').src = content.video;
+
+    const qContainer = document.getElementById('quizContainer');
+    qContainer.innerHTML = '';
+    content.quiz.forEach((item, index) => {
+      const card = document.createElement('div');
+      card.className = 'quiz-card';
+      card.innerHTML = `<b>${item.q}</b>`;
+      item.opts.forEach((opt, optIdx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.innerText = opt;
+        btn.onclick = () => {
+          if (optIdx === item.ans) {
+            btn.style.background = '#dcfce7';
+            btn.style.borderColor = '#16a34a';
+            alert('إجابة صحيحة! أحسنت 🎉');
+          } else {
+            btn.style.background = '#fee2e2';
+            btn.style.borderColor = '#dc2626';
+            alert('إجابة خاطئة، حاول مرة أخرى!');
+          }
+        };
+        card.appendChild(btn);
+      });
+      qContainer.appendChild(card);
+    });
+
+    show('p4');
   }
 </script>
 </body>
