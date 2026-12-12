@@ -3,28 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>أُفُق | منصة أريج التعليمية</title>
+<title>أُفُق | منصة أريج</title>
 <style>
-  body { font-family: Tahoma, Arial, sans-serif; background: #eef2ff; margin: 0; padding: 15px; text-align: center; color: #1e293b; }
-  .box { background: white; max-width: 540px; margin: 20px auto; padding: 25px 18px; border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
-  h1 { color: #4338ca; font-size: 22px; margin-bottom: 8px; }
-  p { color: #64748b; font-size: 14px; margin-bottom: 18px; }
-  input { width: 85%; padding: 12px; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 16px; text-align: center; margin-bottom: 15px; }
-  .btn { background: #4338ca; color: white; border: none; padding: 13px 20px; border-radius: 12px; font-size: 15px; font-weight: bold; cursor: pointer; width: 92%; margin: 6px 0; display: inline-block; }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 15px 0; }
-  .grid-card { background: #f8fafc; color: #1e293b; border: 2px solid #e2e8f0; padding: 20px 10px; border-radius: 15px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
-  .grid-card:hover { border-color: #4338ca; background: #eef2ff; }
-  .card-explain { background: #eef2ff; color: #3730a3; border-color: #818cf8; min-height: 110px; font-size: 16px; }
-  .card-exam { background: #f0fdf4; color: #166534; border-color: #4ade80; min-height: 110px; font-size: 16px; }
-  .btn-sub { background: #f8fafc; color: #1e293b; border: 1px solid #cbd5e1; text-align: right; padding-right: 18px; }
-  .btn-spec { background: #fefce8; color: #854d0e; border: 1px solid #fde047; text-align: right; padding-right: 18px; }
-  .btn-back { background: #94a3b8; font-size: 14px; width: auto; padding: 8px 20px; margin-top: 15px; }
-  .hide { display: none; }
-  .unit-title { background: #e0e7ff; color: #3730a3; padding: 8px 14px; border-radius: 10px; font-weight: bold; font-size: 14px; text-align: right; margin: 16px 0 8px; }
-  .card { background: #f8fafc; border-right: 4px solid #4338ca; border-radius: 12px; padding: 14px; margin-bottom: 10px; text-align: right; line-height: 1.7; font-size: 14px; }
-  .quiz-card { background: #f0fdf4; padding: 15px; border-radius: 12px; text-align: right; margin-bottom: 12px; border: 1px solid #bbf7d0; }
-  .opt-btn { display: block; width: 100%; text-align: right; background: white; border: 1px solid #cbd5e1; padding: 10px; border-radius: 8px; margin-top: 6px; cursor: pointer; font-size: 14px; }
-  .footer { margin-top: 25px; font-size: 13px; color: #64748b; }
+  body{font-family:Tahoma,sans-serif;background:#eef2ff;margin:0;padding:15px;text-align:center;color:#1e293b}
+  .box{background:#fff;max-width:520px;margin:20px auto;padding:22px 16px;border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+  h1{color:#4338ca;font-size:21px;margin-bottom:8px}
+  p{color:#64748b;font-size:14px;margin-bottom:15px}
+  input{width:85%;padding:11px;border:2px solid #cbd5e1;border-radius:10px;font-size:15px;text-align:center;margin-bottom:12px}
+  .btn{background:#4338ca;color:#fff;border:none;padding:12px;border-radius:11px;font-size:15px;font-weight:bold;cursor:pointer;width:92%;margin:5px 0}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+  .gc{background:#f8fafc;color:#1e293b;border:2px solid #e2e8f0;padding:18px 8px;border-radius:14px;font-size:14px;font-weight:bold;cursor:pointer}
+  .ce{background:#eef2ff;color:#3730a3;border-color:#818cf8;min-height:95px}
+  .cx{background:#f0fdf4;color:#166534;border-color:#4ade80;min-height:95px}
+  .bs{background:#f8fafc;color:#1e293b;border:1px solid #cbd5e1;text-align:right;padding-right:15px}
+  .bp{background:#fefce8;color:#854d0e;border:1px solid #fde047;text-align:right;padding-right:15px}
+  .bb{background:#94a3b8;font-size:13px;width:auto;padding:8px 18px;margin-top:12px}
+  .hide{display:none}
+  .ut{background:#e0e7ff;color:#3730a3;padding:7px 12px;border-radius:9px;font-weight:bold;font-size:13px;text-align:right;margin:14px 0 6px}
+  .cd{background:#f8fafc;border-right:4px solid #4338ca;border-radius:10px;padding:12px;margin-bottom:8px;text-align:right;font-size:13px;line-height:1.6}
+  .qc{background:#f0fdf4;padding:12px;border-radius:10px;text-align:right;margin-bottom:10px;border:1px solid #bbf7d0}
+  .ob{display:block;width:100%;text-align:right;background:#fff;border:1px solid #cbd5e1;padding:9px;border-radius:7px;margin-top:5px;cursor:pointer;font-size:13px}
+  .ft{margin-top:20px;font-size:12px;color:#64748b}
 </style>
 </head>
 <body>
@@ -39,163 +38,93 @@
 <div id="p2" class="box hide">
   <h1 id="hi">مرحباً بك!</h1>
   <p>اختر مسارك الدراسي:</p>
-  <div class="grid-2">
-    <button class="grid-card" onclick="go3('الطب وعلوم الحياة 🧬')"><span style="font-size:26px;">🧬</span>الطب وعلوم الحياة</button>
-    <button class="grid-card" onclick="go3('الهندسة وعلوم الحاسب 💻')"><span style="font-size:26px;">💻</span>الهندسة وعلوم الحاسب</button>
-    <button class="grid-card" onclick="go3('الأعمال 📊')"><span style="font-size:26px;">📊</span>الأعمال</button>
-    <button class="grid-card" onclick="go3('الآداب والفنون 📚')"><span style="font-size:26px;">📚</span>الآداب والفنون</button>
+  <div class="g2">
+    <button class="gc" onclick="go3('الطب وعلوم الحياة 🧬')">🧬<br>الطب وعلوم الحياة</button>
+    <button class="gc" onclick="go3('الهندسة وعلوم الحاسب 💻')">💻<br>الهندسة وعلوم الحاسب</button>
+    <button class="gc" onclick="go3('الأعمال 📊')">📊<br>الأعمال</button>
+    <button class="gc" onclick="go3('الآداب والفنون 📚')">📚<br>الآداب والفنون</button>
   </div>
-  <button class="btn btn-back" onclick="show('p1')">تغيير الاسم</button>
+  <button class="btn bb" onclick="show('p1')">تغيير الاسم</button>
 </div>
 
 <div id="p3" class="box hide">
-  <h1 id="trackName">المواد المقررة</h1>
-  <div id="commonList"></div>
-  <div id="specList"></div>
-  <button class="btn btn-back" onclick="show('p2')">رجوع للمسارات</button>
+  <h1 id="tn">المواد المقررة</h1>
+  <div id="cl"></div>
+  <div id="sl"></div>
+  <button class="btn bb" onclick="show('p2')">رجوع للمسارات</button>
 </div>
 
 <div id="p4" class="box hide">
-  <h1 id="subName">المادة</h1>
+  <h1 id="sn">المادة</h1>
   <p>اختر القسم الذي تريده:</p>
-  <div class="grid-2">
-    <button class="grid-card card-explain" onclick="openExplain()">
-      <span style="font-size:28px;">📖</span>
-      الشرح والدروس
-    </button>
-    <button class="grid-card card-exam" onclick="openExam()">
-      <span style="font-size:28px;">📝</span>
-      الامتحان والحل
-    </button>
+  <div class="g2">
+    <button class="gc ce" onclick="openExp()">📖<br>الشرح والدروس</button>
+    <button class="gc cx" onclick="openExm()">📝<br>الامتحان والحل</button>
   </div>
-  <button class="btn btn-back" onclick="show('p3')">رجوع للمواد</button>
+  <button class="btn bb" onclick="show('p3')">رجوع للمواد</button>
 </div>
 
 <div id="p5" class="box hide">
-  <h1 id="expTitle">الشرح والدروس</h1>
-  <div id="expContent"></div>
-  <button class="btn btn-back" onclick="show('p4')">رجوع</button>
+  <h1 id="et">الشرح والدروس</h1>
+  <div id="ec"></div>
+  <button class="btn bb" onclick="show('p4')">رجوع</button>
 </div>
 
 <div id="p6" class="box hide">
-  <h1 id="examTitle">الامتحانات والحل</h1>
-  <div id="examContent"></div>
-  <button class="btn btn-back" onclick="show('p4')">رجوع</button>
+  <h1 id="xt">الامتحانات والحل</h1>
+  <div id="xc"></div>
+  <button class="btn bb" onclick="show('p4')">رجوع</button>
 </div>
 
-<div class="footer">© 2026 — منصة أُفُق — إعداد وتطوير: <b>أريج</b></div>
+<div class="ft">© 2026 — منصة أُفُق — إعداد وتطوير: <b>أريج</b></div>
 
 <script>
-  const commonSubjects = ['🏛️ التاريخ الوطني', '📘 اللغة العربية', '🌍 اللغة الأجنبية الأولى', '🕌 التربية الدينية'];
-  const specData = {
-    'الطب وعلوم الحياة 🧬': ['⚡ الفيزياء', '📐 الرياضيات'],
-    'الهندسة وعلوم الحاسب 💻': ['🧪 الكيمياء', '💻 البرمجة والذكاء الاصطناعي'],
-    'الأعمال 📊': ['🧾 المحاسبة', '💼 إدارة الأعمال'],
-    'الآداب والفنون 📚': ['🧠 علم النفس', '🗣️ اللغة الأجنبية الثانية']
-  };
-
-  let currentSub = '';
-
-  const dataDB = {
-    '🏛️ التاريخ الوطني': {
-      units: [
-        {
-          unitName: 'الوحدة الأولى: مصر بين الماضي والحاضر',
-          lessons: [
-            { title: 'الدرس الأول: بناء الدولة المصرية واستمرارها عبر التاريخ', text: 'سيتم إضافة الشرح قريباً...' },
-            { title: 'الدرس الثاني: الدولة المصرية القديمة ومقاومة الاحتلال', text: 'سيتم إضافة الشرح قريباً...' },
-            { title: 'الدرس الثالث: التحولات الكبرى في مصر (العصر الوسيط)', text: 'سيتم إضافة الشرح قريباً...' },
-            { title: 'الدرس الرابع: التحولات الكبرى في مصر (العصر الحديث)', text: 'سيتم إضافة الشرح قريباً...' }
-          ]
-        },
-        {
-          unitName: 'الوحدة الثانية: تحولات القوة وبناء الوعي بمصر في العصر الحديث والمعاصر',
-          lessons: [
-            { title: 'الدرس الأول: سياسات الاحتلال بمصر في العصر الحديث', text: 'سيتم إضافة الشرح قريباً...' },
-            { title: 'الدرس الثاني: صمود الشعب المصري ومقاومة الاحتلال', text: 'سيتم إضافة الشرح قريباً...' },
-            { title: 'الدرس الثالث: ثورة ٢٣ يوليو والتحولات الكبرى في مصر', text: 'سيتم إضافة الشرح قريباً...' },
-            { title: 'الدرس الرابع: الهوية الوطنية في مواجهة الاستعمار الجديد', text: 'سيتم إضافة الشرح قريباً...' }
-          ]
-        },
-        {
-          unitName: 'الوحدة الثالثة: مصر وقضايا التحرر الوطني في الوطن العربي وإفريقيا',
-          lessons: [
-            { title: 'الدرس الأول: حركات التحرر الوطني ضد الاحتلال الفرنسي والإيطالي في العالم العربي', text: 'سيتم إضافة الشرح قريباً...' },
-            { title: 'الدرس الثاني: حركات التحرر الوطني ضد الاحتلال البريطاني والإسباني في العالم العربي', text: 'سيتم إضافة الشرح قريباً...' },
-            { title: 'الدرس الثالث: مرتكزات الدور المصري إقليمياً ودولياً', text: 'سيتم إضافة الشرح قريباً...' },
-            { title: 'الدرس الرابع: دور مصر في دعم حركات التحرر الوطني', text: 'سيتم إضافة الشرح قريباً...' }
-          ]
-        }
-      ],
-      exams: [
-        { q: 'سؤال تجريبي: العامل الحاسم في التحول من تجمعات سكانية إلى دولة في مصر القديمة هو:', opts: ['وجود جيش قوي', 'الموقع الجغرافي', 'زيادة السكان', 'وجود سلطة مركزية'], ans: 3, explain: 'الإجابة الصحيحة: وجود سلطة مركزية موحدة بعد توحيد القطرين.' }
-      ]
-    }
-  };
-
-  function show(id) {
-    ['p1','p2','p3','p4','p5','p6'].forEach(x => document.getElementById(x).classList.add('hide'));
-    document.getElementById(id).classList.remove('hide');
-    window.scrollTo(0, 0);
+const cs=['🏛️ التاريخ الوطني','📘 اللغة العربية','🌍 اللغة الأجنبية الأولى','🕌 التربية الدينية'];
+const sd={
+  'الطب وعلوم الحياة 🧬':['⚡ الفيزياء','📐 الرياضيات'],
+  'الهندسة وعلوم الحاسب 💻':['🧪 الكيمياء','💻 البرمجة والذكاء الاصطناعي'],
+  'الأعمال 📊':['🧾 المحاسبة','💼 إدارة الأعمال'],
+  'الآداب والفنون 📚':['🧠 علم النفس','🗣️ اللغة الأجنبية الثانية']
+};
+let cur='';
+const db={
+  '🏛️ التاريخ الوطني':{
+    u:[
+      {t:'الوحدة الأولى: مصر بين الماضي والحاضر',l:['الدرس الأول: بناء الدولة المصرية واستمرارها','الدرس الثاني: الدولة القديمة ومقاومة الاحتلال','الدرس الثالث: التحولات الكبرى (العصر الوسيط)','الدرس الرابع: التحولات الكبرى (العصر الحديث)']},
+      {t:'الوحدة الثانية: تحولات القوة وبناء الوعي',l:['الدرس الأول: سياسات الاحتلال في العصر الحديث','الدرس الثاني: صمود الشعب ومقاومة الاحتلال','الدرس الثالث: ثورة ٢٣ يوليو والتحولات الكبرى','الدرس الرابع: الهوية الوطنية والاستعمار الجديد']},
+      {t:'الوحدة الثالثة: مصر وقضايا التحرر الوطني',l:['الدرس الأول: التحرر ضد الاحتلال الفرنسي والإيطالي','الدرس الثاني: التحرر ضد الاحتلال البريطاني والإسباني','الدرس الثالث: مرتكزات الدور المصري إقليمياً ودولياً','الدرس الرابع: دور مصر في دعم حركات التحرر']}
+    ],
+    q:[{q:'العامل الحاسم في التحول من تجمعات سكانية إلى دولة في مصر القديمة:',o:['جيش قوي','موقع جغرافي','زيادة السكان','سلطة مركزية'],a:3,e:'السلطة المركزية الموحدة بعد توحيد القطرين.'}]
   }
-
-  function go2() {
-    let n = document.getElementById('uname').value.trim();
-    if(!n) { alert('اكتب اسمك أولاً!'); return; }
-    document.getElementById('hi').innerText = 'أهلاً يا ' + n + ' 👋';
-    show('p2');
-  }
-
-  function go3(track) {
-    document.getElementById('trackName').innerText = track;
-    let cBox = document.getElementById('commonList');
-    cBox.innerHTML = '';
-    commonSubjects.forEach(m => {
-      let b = document.createElement('button');
-      b.className = 'btn btn-sub';
-      b.innerText = m;
-      b.onclick = () => { currentSub = m; document.getElementById('subName').innerText = m; show('p4'); };
-      cBox.appendChild(b);
-    });
-
-    let sBox = document.getElementById('specList');
-    sBox.innerHTML = '';
-    specData[track].forEach(m => {
-      let b = document.createElement('button');
-      b.className = 'btn btn-spec';
-      b.innerText = m;
-      b.onclick = () => { currentSub = m; document.getElementById('subName').innerText = m; show('p4'); };
-      sBox.appendChild(b);
-    });
-    show('p3');
-  }
-
-  function openExplain() {
-    document.getElementById('expTitle').innerText = '📖 شرح: ' + currentSub;
-    const box = document.getElementById('expContent');
-    box.innerHTML = '';
-    const subData = dataDB[currentSub];
-    if (subData && subData.units) {
-      subData.units.forEach(u => {
-        box.innerHTML += `<div class="unit-title">${u.unitName}</div>`;
-        u.lessons.forEach(l => {
-          box.innerHTML += `<div class="card"><b>📌 ${l.title}</b><br><span style="color:#64748b;">${l.text}</span></div>`;
-        });
-      });
-    } else {
-      box.innerHTML = '<p>جاري إضافة فهرس دروس هذه المادة قريباً ⏳</p>';
-    }
-    show('p5');
-  }
-
-  function openExam() {
-    document.getElementById('examTitle').innerText = '📝 امتحان وحل: ' + currentSub;
-    const box = document.getElementById('examContent');
-    box.innerHTML = '';
-    const subData = dataDB[currentSub];
-    if (subData && subData.exams) {
-      subData.exams.forEach(item => {
-        const card = document.createElement('div');
-        card.className = 'quiz-card';
-        card.innerHTML = `<b>❓ ${item.q}</b>`;
-        const ansNote = document.createElement('p');
+};
+function show(i){['p1','p2','p3','p4','p5','p6'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById(i).classList.remove('hide');window.scrollTo(0,0)}
+function go2(){let n=document.getElementById('uname').value.trim();if(!n){alert('اكتب اسمك أولاً!');return}document.getElementById('hi').innerText='أهلاً يا '+n+' 👋';show('p2')}
+function go3(t){
+  document.getElementById('tn').innerText=t;
+  let c=document.getElementById('cl');c.innerHTML='';
+  cs.forEach(m=>{let b=document.createElement('button');b.className='btn bs';b.innerText=m;b.onclick=()=>{cur=m;document.getElementById('sn').innerText=m;show('p4')};c.appendChild(b)});
+  let s=document.getElementById('sl');s.innerHTML='';
+  sd[t].forEach(m=>{let b=document.createElement('button');b.className='btn bp';b.innerText=m;b.onclick=()=>{cur=m;document.getElementById('sn').innerText=m;show('p4')};s.appendChild(b)});
+  show('p3');
+}
+function openExp(){
+  document.getElementById('et').innerText='📖 شرح: '+cur;
+  let b=document.getElementById('ec');b.innerHTML='';
+  if(db[cur]&&db[cur].u){db[cur].u.forEach(u=>{b.innerHTML+=`<div class="ut">${u.t}</div>`;u.l.forEach(x=>{b.innerHTML+=`<div class="cd"><b>📌 ${x}</b><br><span style="color:#64748b">سيتم إضافة الشرح قريباً...</span></div>`})})}
+  else{b.innerHTML='<p>جاري إضافة فهرس دروس هذه المادة قريباً ⏳</p>'}
+  show('p5');
+}
+function openExm(){
+  document.getElementById('xt').innerText='📝 امتحان وحل: '+cur;
+  let b=document.getElementById('xc');b.innerHTML='';
+  if(db[cur]&&db[cur].q){db[cur].q.forEach(item=>{
+    let c=document.createElement('div');c.className='qc';c.innerHTML=`<b>❓ ${item.q}</b>`;
+    let n=document.createElement('p');n.style.cssText='color:#166534;font-weight:bold;margin-top:6px;display:none';n.innerText='💡 '+item.e;
+    item.o.forEach((opt,idx)=>{let btn=document.createElement('button');btn.className='ob';btn.innerText=opt;btn.onclick=()=>{btn.style.background=idx===item.a?'#bbf7d0':'#fecaca';n.style.display='block'};c.appendChild(btn)});
+    c.appendChild(n);b.appendChild(c);
+  })}else{b.innerHTML='<p>جاري إضافة أسئلة الامتحانات قريباً ⏳</p>'}
+  show('p6');
+}
+</script>
+</body>
+</html>
