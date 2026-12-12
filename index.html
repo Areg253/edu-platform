@@ -63,3 +63,16 @@ function renderQ(){
   }
   let item=list[qIdx],answered=false;
   b.innerHTML=`<div class="prog">السؤال ${qIdx+1} من ${list.length}</div>`;
+let c=document.createElement('div');c.className='qc';c.innerHTML=`<b>❓ ${item.q}</b>`;
+let n=document.createElement('p');n.style.cssText='color:#166534;font-weight:bold;margin-top:8px;display:none';n.innerText='💡 '+item.e;
+let nxt=document.createElement('button');nxt.className='btn hide';nxt.innerText=(qIdx+1<list.length)?'السؤال التالي ⬅️':'عرض النتيجة النهائية 🏆';nxt.onclick=()=>{qIdx++;renderQ()};
+item.o.forEach((opt,idx)=>{
+let btn=document.createElement('button');btn.className='ob';btn.innerText=opt;
+btn.onclick=()=>{if(answered)return;answered=true;if(idx===item.a){btn.style.background='#bbf7d0';qScore++}else{btn.style.background='#fecaca'}n.style.display='block';nxt.classList.remove('hide')};
+c.appendChild(btn);
+});
+c.appendChild(n);b.appendChild(c);b.appendChild(nxt);
+}
+</script>
+</body>
+</html>
