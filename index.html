@@ -20,7 +20,8 @@
   .btn-spec { background: #fefce8; color: #854d0e; border: 1px solid #fde047; text-align: right; padding-right: 18px; }
   .btn-back { background: #94a3b8; font-size: 14px; width: auto; padding: 8px 20px; margin-top: 15px; }
   .hide { display: none; }
-  .card { background: #f8fafc; border-right: 4px solid #4338ca; border-radius: 12px; padding: 15px; margin-bottom: 14px; text-align: right; line-height: 1.7; font-size: 14px; }
+  .unit-title { background: #e0e7ff; color: #3730a3; padding: 8px 14px; border-radius: 10px; font-weight: bold; font-size: 14px; text-align: right; margin: 16px 0 8px; }
+  .card { background: #f8fafc; border-right: 4px solid #4338ca; border-radius: 12px; padding: 14px; margin-bottom: 10px; text-align: right; line-height: 1.7; font-size: 14px; }
   .quiz-card { background: #f0fdf4; padding: 15px; border-radius: 12px; text-align: right; margin-bottom: 12px; border: 1px solid #bbf7d0; }
   .opt-btn { display: block; width: 100%; text-align: right; background: white; border: 1px solid #cbd5e1; padding: 10px; border-radius: 8px; margin-top: 6px; cursor: pointer; font-size: 14px; }
   .footer { margin-top: 25px; font-size: 13px; color: #64748b; }
@@ -97,14 +98,37 @@
 
   const dataDB = {
     '🏛️ التاريخ الوطني': {
-      lessons: [
-        { title: 'الدرس الأول: بناء الدولة المصرية واستمرارها عبر التاريخ', text: 'جاهز لإضافة الملخص...' },
-        { title: 'الدرس الثاني: الدولة المصرية القديمة ومقاومة الاحتلال', text: 'جاهز لإضافة الملخص...' },
-        { title: 'الدرس الثالث: التحولات الكبرى في مصر (العصر الوسيط)', text: 'جاهز لإضافة الملخص...' },
-        { title: 'الدرس الرابع: التحولات الكبرى في مصر (العصر الحديث)', text: 'جاهز لإضافة الملخص...' }
+      units: [
+        {
+          unitName: 'الوحدة الأولى: مصر بين الماضي والحاضر',
+          lessons: [
+            { title: 'الدرس الأول: بناء الدولة المصرية واستمرارها عبر التاريخ', text: 'سيتم إضافة الشرح قريباً...' },
+            { title: 'الدرس الثاني: الدولة المصرية القديمة ومقاومة الاحتلال', text: 'سيتم إضافة الشرح قريباً...' },
+            { title: 'الدرس الثالث: التحولات الكبرى في مصر (العصر الوسيط)', text: 'سيتم إضافة الشرح قريباً...' },
+            { title: 'الدرس الرابع: التحولات الكبرى في مصر (العصر الحديث)', text: 'سيتم إضافة الشرح قريباً...' }
+          ]
+        },
+        {
+          unitName: 'الوحدة الثانية: تحولات القوة وبناء الوعي بمصر في العصر الحديث والمعاصر',
+          lessons: [
+            { title: 'الدرس الأول: سياسات الاحتلال بمصر في العصر الحديث', text: 'سيتم إضافة الشرح قريباً...' },
+            { title: 'الدرس الثاني: صمود الشعب المصري ومقاومة الاحتلال', text: 'سيتم إضافة الشرح قريباً...' },
+            { title: 'الدرس الثالث: ثورة ٢٣ يوليو والتحولات الكبرى في مصر', text: 'سيتم إضافة الشرح قريباً...' },
+            { title: 'الدرس الرابع: الهوية الوطنية في مواجهة الاستعمار الجديد', text: 'سيتم إضافة الشرح قريباً...' }
+          ]
+        },
+        {
+          unitName: 'الوحدة الثالثة: مصر وقضايا التحرر الوطني في الوطن العربي وإفريقيا',
+          lessons: [
+            { title: 'الدرس الأول: حركات التحرر الوطني ضد الاحتلال الفرنسي والإيطالي في العالم العربي', text: 'سيتم إضافة الشرح قريباً...' },
+            { title: 'الدرس الثاني: حركات التحرر الوطني ضد الاحتلال البريطاني والإسباني في العالم العربي', text: 'سيتم إضافة الشرح قريباً...' },
+            { title: 'الدرس الثالث: مرتكزات الدور المصري إقليمياً ودولياً', text: 'سيتم إضافة الشرح قريباً...' },
+            { title: 'الدرس الرابع: دور مصر في دعم حركات التحرر الوطني', text: 'سيتم إضافة الشرح قريباً...' }
+          ]
+        }
       ],
       exams: [
-        { q: 'العامل الحاسم في التحول من تجمعات سكانية إلى دولة في مصر القديمة هو:', opts: ['وجود جيش قوي', 'الموقع الجغرافي', 'زيادة السكان', 'وجود سلطة مركزية'], ans: 3, explain: 'الإجابة الصحيحة: وجود سلطة مركزية موحدة بعد توحيد القطرين.' }
+        { q: 'سؤال تجريبي: العامل الحاسم في التحول من تجمعات سكانية إلى دولة في مصر القديمة هو:', opts: ['وجود جيش قوي', 'الموقع الجغرافي', 'زيادة السكان', 'وجود سلطة مركزية'], ans: 3, explain: 'الإجابة الصحيحة: وجود سلطة مركزية موحدة بعد توحيد القطرين.' }
       ]
     }
   };
@@ -151,12 +175,15 @@
     const box = document.getElementById('expContent');
     box.innerHTML = '';
     const subData = dataDB[currentSub];
-    if (subData && subData.lessons) {
-      subData.lessons.forEach(l => {
-        box.innerHTML += `<div class="card"><b>📌 ${l.title}</b><br>${l.text}</div>`;
+    if (subData && subData.units) {
+      subData.units.forEach(u => {
+        box.innerHTML += `<div class="unit-title">${u.unitName}</div>`;
+        u.lessons.forEach(l => {
+          box.innerHTML += `<div class="card"><b>📌 ${l.title}</b><br><span style="color:#64748b;">${l.text}</span></div>`;
+        });
       });
     } else {
-      box.innerHTML = '<p>جاري إضافة دروس الشرح لهذه المادة قريباً ⏳</p>';
+      box.innerHTML = '<p>جاري إضافة فهرس دروس هذه المادة قريباً ⏳</p>';
     }
     show('p5');
   }
@@ -171,29 +198,3 @@
         const card = document.createElement('div');
         card.className = 'quiz-card';
         card.innerHTML = `<b>❓ ${item.q}</b>`;
-        const ansNote = document.createElement('p');
-        ansNote.style.cssText = 'color:#166534; font-weight:bold; margin-top:8px; display:none;';
-        ansNote.innerText = '💡 ' + item.explain;
-
-        item.opts.forEach((opt, idx) => {
-          const btn = document.createElement('button');
-          btn.className = 'opt-btn';
-          btn.innerText = opt;
-          btn.onclick = () => {
-            if (idx === item.ans) btn.style.background = '#bbf7d0';
-            else btn.style.background = '#fecaca';
-            ansNote.style.display = 'block';
-          };
-          card.appendChild(btn);
-        });
-        card.appendChild(ansNote);
-        box.appendChild(card);
-      });
-    } else {
-      box.innerHTML = '<p>جاري إضافة أسئلة الامتحانات لهذه المادة قريباً ⏳</p>';
-    }
-    show('p6');
-  }
-</script>
-</body>
-</html>
