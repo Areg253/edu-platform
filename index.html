@@ -2,126 +2,48 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>أُفُق | منصة أريج</title>
 <style>
-  body{font-family:Tahoma,sans-serif;background:#eef2ff;margin:0;padding:15px;text-align:center;color:#1e293b}
-  .box{background:#fff;max-width:520px;margin:20px auto;padding:22px 16px;border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
-  h1{color:#4338ca;font-size:21px;margin-bottom:8px}
-  p{color:#64748b;font-size:14px;margin-bottom:15px}
-  input{width:85%;padding:11px;border:2px solid #cbd5e1;border-radius:10px;font-size:15px;text-align:center;margin-bottom:12px}
-  .btn{background:#4338ca;color:#fff;border:none;padding:12px;border-radius:11px;font-size:15px;font-weight:bold;cursor:pointer;width:92%;margin:5px 0}
-  .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-  .gc{background:#f8fafc;color:#1e293b;border:2px solid #e2e8f0;padding:18px 8px;border-radius:14px;font-size:14px;font-weight:bold;cursor:pointer}
-  .ce{background:#eef2ff;color:#3730a3;border-color:#818cf8;min-height:95px}
-  .cx{background:#f0fdf4;color:#166534;border-color:#4ade80;min-height:95px}
-  .bs{background:#f8fafc;color:#1e293b;border:1px solid #cbd5e1;text-align:right;padding-right:15px}
-  .bp{background:#fefce8;color:#854d0e;border:1px solid #fde047;text-align:right;padding-right:15px}
-  .bb{background:#94a3b8;font-size:13px;width:auto;padding:8px 18px;margin-top:12px}
-  .hide{display:none}
-  .ut{background:#e0e7ff;color:#3730a3;padding:7px 12px;border-radius:9px;font-weight:bold;font-size:13px;text-align:right;margin:14px 0 6px}
-  .cd{background:#f8fafc;border-right:4px solid #4338ca;border-radius:10px;padding:12px;margin-bottom:8px;text-align:right;font-size:13px;line-height:1.6}
-  .qc{background:#f0fdf4;padding:12px;border-radius:10px;text-align:right;margin-bottom:10px;border:1px solid #bbf7d0}
-  .ob{display:block;width:100%;text-align:right;background:#fff;border:1px solid #cbd5e1;padding:9px;border-radius:7px;margin-top:5px;cursor:pointer;font-size:13px}
-  .ft{margin-top:20px;font-size:12px;color:#64748b}
+body{font-family:Tahoma,sans-serif;background:#eef2ff;margin:0;padding:15px;text-align:center;color:#1e293b}
+.box{background:#fff;max-width:520px;margin:20px auto;padding:22px 16px;border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+h1{color:#4338ca;font-size:21px;margin-bottom:8px}
+p{color:#64748b;font-size:14px;margin-bottom:15px}
+input{width:85%;padding:11px;border:2px solid #cbd5e1;border-radius:10px;font-size:15px;text-align:center;margin-bottom:12px}
+.btn{background:#4338ca;color:#fff;border:none;padding:12px;border-radius:11px;font-size:15px;font-weight:bold;cursor:pointer;width:92%;margin:5px 0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.gc{background:#f8fafc;color:#1e293b;border:2px solid #e2e8f0;padding:18px 8px;border-radius:14px;font-size:14px;font-weight:bold;cursor:pointer}
+.ce{background:#eef2ff;color:#3730a3;border-color:#818cf8;min-height:95px}
+.cx{background:#f0fdf4;color:#166534;border-color:#4ade80;min-height:95px}
+.bs{background:#f8fafc;color:#1e293b;border:1px solid #cbd5e1;text-align:right;padding-right:15px}
+.bp{background:#fefce8;color:#854d0e;border:1px solid #fde047;text-align:right;padding-right:15px}
+.bb{background:#94a3b8;font-size:13px;width:auto;padding:8px 18px;margin-top:12px}
+.hide{display:none}
+.ut{background:#e0e7ff;color:#3730a3;padding:7px 12px;border-radius:9px;font-weight:bold;font-size:13px;text-align:right;margin:14px 0 6px}
+.cd{background:#f8fafc;border-right:4px solid #4338ca;border-radius:10px;padding:10px 12px;margin-bottom:7px;text-align:right;font-size:13px}
+.qc{background:#f0fdf4;padding:12px;border-radius:10px;text-align:right;margin-bottom:10px;border:1px solid #bbf7d0}
+.ob{display:block;width:100%;text-align:right;background:#fff;border:1px solid #cbd5e1;padding:9px;border-radius:7px;margin-top:5px;cursor:pointer;font-size:13px}
+.ft{margin-top:20px;font-size:12px;color:#64748b}
 </style>
 </head>
 <body>
-
-<div id="p1" class="box">
-  <h1>أهلاً بك في منصة أُفُق ✨</h1>
-  <p>منهج الصف الثاني الثانوي (البكالوريا المصرية) — اكتب اسمك للبدء</p>
-  <input type="text" id="uname" placeholder="اكتب اسمك هنا...">
-  <button class="btn" onclick="go2()">ابدأ الآن 🚀</button>
-</div>
-
-<div id="p2" class="box hide">
-  <h1 id="hi">مرحباً بك!</h1>
-  <p>اختر مسارك الدراسي:</p>
-  <div class="g2">
-    <button class="gc" onclick="go3('الطب وعلوم الحياة 🧬')">🧬<br>الطب وعلوم الحياة</button>
-    <button class="gc" onclick="go3('الهندسة وعلوم الحاسب 💻')">💻<br>الهندسة وعلوم الحاسب</button>
-    <button class="gc" onclick="go3('الأعمال 📊')">📊<br>الأعمال</button>
-    <button class="gc" onclick="go3('الآداب والفنون 📚')">📚<br>الآداب والفنون</button>
-  </div>
-  <button class="btn bb" onclick="show('p1')">تغيير الاسم</button>
-</div>
-
-<div id="p3" class="box hide">
-  <h1 id="tn">المواد المقررة</h1>
-  <div id="cl"></div>
-  <div id="sl"></div>
-  <button class="btn bb" onclick="show('p2')">رجوع للمسارات</button>
-</div>
-
-<div id="p4" class="box hide">
-  <h1 id="sn">المادة</h1>
-  <p>اختر القسم الذي تريده:</p>
-  <div class="g2">
-    <button class="gc ce" onclick="openExp()">📖<br>الشرح والدروس</button>
-    <button class="gc cx" onclick="openExm()">📝<br>الامتحان والحل</button>
-  </div>
-  <button class="btn bb" onclick="show('p3')">رجوع للمواد</button>
-</div>
-
-<div id="p5" class="box hide">
-  <h1 id="et">الشرح والدروس</h1>
-  <div id="ec"></div>
-  <button class="btn bb" onclick="show('p4')">رجوع</button>
-</div>
-
-<div id="p6" class="box hide">
-  <h1 id="xt">الامتحانات والحل</h1>
-  <div id="xc"></div>
-  <button class="btn bb" onclick="show('p4')">رجوع</button>
-</div>
-
+<div id="p1" class="box"><h1>أهلاً بك في منصة أُفُق ✨</h1><p>منهج الصف الثاني الثانوي (البكالوريا المصرية) — اكتب اسمك للبدء</p><input type="text" id="uname" placeholder="اكتب اسمك هنا..."><button class="btn" onclick="go2()">ابدأ الآن 🚀</button></div>
+<div id="p2" class="box hide"><h1 id="hi">مرحباً بك!</h1><p>اختر مسارك الدراسي:</p><div class="g2"><button class="gc" onclick="go3('الطب وعلوم الحياة 🧬')">🧬<br>الطب وعلوم الحياة</button><button class="gc" onclick="go3('الهندسة وعلوم الحاسب 💻')">💻<br>الهندسة وعلوم الحاسب</button><button class="gc" onclick="go3('الأعمال 📊')">📊<br>الأعمال</button><button class="gc" onclick="go3('الآداب والفنون 📚')">📚<br>الآداب والفنون</button></div><button class="btn bb" onclick="show('p1')">تغيير الاسم</button></div>
+<div id="p3" class="box hide"><h1 id="tn">المواد المقررة</h1><div id="cl"></div><div id="sl"></div><button class="btn bb" onclick="show('p2')">رجوع للمسارات</button></div>
+<div id="p4" class="box hide"><h1 id="sn">المادة</h1><p>اختر القسم الذي تريده:</p><div class="g2"><button class="gc ce" onclick="openExp()">📖<br>الشرح والدروس</button><button class="gc cx" onclick="openExm()">📝<br>الامتحان والحل</button></div><button class="btn bb" onclick="show('p3')">رجوع للمواد</button></div>
+<div id="p5" class="box hide"><h1 id="et">الشرح والدروس</h1><div id="ec"></div><button class="btn bb" onclick="show('p4')">رجوع</button></div>
+<div id="p6" class="box hide"><h1 id="xt">الامتحانات والحل</h1><div id="xc"></div><button class="btn bb" onclick="show('p4')">رجوع</button></div>
 <div class="ft">© 2026 — منصة أُفُق — إعداد وتطوير: <b>أريج</b></div>
-
 <script>
 const cs=['🏛️ التاريخ الوطني','📘 اللغة العربية','🌍 اللغة الأجنبية الأولى','🕌 التربية الدينية'];
-const sd={
-  'الطب وعلوم الحياة 🧬':['⚡ الفيزياء','📐 الرياضيات'],
-  'الهندسة وعلوم الحاسب 💻':['🧪 الكيمياء','💻 البرمجة والذكاء الاصطناعي'],
-  'الأعمال 📊':['🧾 المحاسبة','💼 إدارة الأعمال'],
-  'الآداب والفنون 📚':['🧠 علم النفس','🗣️ اللغة الأجنبية الثانية']
-};
+const sd={'الطب وعلوم الحياة 🧬':['⚡ الفيزياء','📐 الرياضيات'],'الهندسة وعلوم الحاسب 💻':['🧪 الكيمياء','💻 البرمجة والذكاء الاصطناعي'],'الأعمال 📊':['🧾 المحاسبة','💼 إدارة الأعمال'],'الآداب والفنون 📚':['🧠 علم النفس','🗣️ اللغة الأجنبية الثانية']};
 let cur='';
 const db={
-  '🏛️ التاريخ الوطني':{
-    u:[
-      {t:'الوحدة الأولى: مصر بين الماضي والحاضر',l:['الدرس الأول: بناء الدولة المصرية واستمرارها','الدرس الثاني: الدولة القديمة ومقاومة الاحتلال','الدرس الثالث: التحولات الكبرى (العصر الوسيط)','الدرس الرابع: التحولات الكبرى (العصر الحديث)']},
-      {t:'الوحدة الثانية: تحولات القوة وبناء الوعي',l:['الدرس الأول: سياسات الاحتلال في العصر الحديث','الدرس الثاني: صمود الشعب ومقاومة الاحتلال','الدرس الثالث: ثورة ٢٣ يوليو والتحولات الكبرى','الدرس الرابع: الهوية الوطنية والاستعمار الجديد']},
-      {t:'الوحدة الثالثة: مصر وقضايا التحرر الوطني',l:['الدرس الأول: التحرر ضد الاحتلال الفرنسي والإيطالي','الدرس الثاني: التحرر ضد الاحتلال البريطاني والإسباني','الدرس الثالث: مرتكزات الدور المصري إقليمياً ودولياً','الدرس الرابع: دور مصر في دعم حركات التحرر']}
-    ],
-    q:[{q:'العامل الحاسم في التحول من تجمعات سكانية إلى دولة في مصر القديمة:',o:['جيش قوي','موقع جغرافي','زيادة السكان','سلطة مركزية'],a:3,e:'السلطة المركزية الموحدة بعد توحيد القطرين.'}]
-  },
-  '🧪 الكيمياء':{
-    u:[
-      {t:'الجزء الأول — الفصل الأول: حالات المادة',l:['1-1 تغيّرات الحالة','1-2 اتزان السائل والبخار والضغط البخاري','1-3 المخطط الطوري','1-4 قوانين الغازات','1-5 معادلة الغاز المثالي','1-6 الضغط الكلي والضغط الجزئي','1-7 الغاز المثالي والغاز الحقيقي','1-8 خواص المحاليل','1-9 ارتفاع درجة الغليان وانخفاض درجة التجمد','1-10 الضغط الأسموزي','1-11 الغرويات','1-12 تركيب البلورات الفلزية','1-13 تركيب البلورات الأيونية']},
-      {t:'الجزء الأول — الفصل الثاني: التغيّر والاتزان في المادة',l:['2-1 التفاعلات الكيميائية وتغيّرات الإنثالبي','2-2 قانون هس','2-3 الخلية الكهروكيميائية (1) خلية دانيال','2-4 الخلية الكهروكيميائية (2) خلايا متنوعة','2-5 التحليل الكهربائي (1) التفاعلات عند الأقطاب','2-6 التحليل الكهربائي (2) كمية الكهرباء وخليتان كهربيتان','2-7 سرعة التفاعل الكيميائي','2-8 العوامل المؤثرة في سرعة التفاعل','2-9 الاتزان الكيميائي','2-10 مبدأ لوشاتلييه','2-11 اتزان التأين','2-12 الملح والمحاليل المائية','2-13 حاصل الإذابة']},
-      {t:'الجزء الثاني — الفصل الثالث: المواد غير العضوية',l:['3-1 الهيدروجين والغازات النبيلة','3-2 الهالوجينات ومركباتها','3-3 الأكسجين والكبريت ومركباتهما','3-4 النيتروجين والفوسفور ومركباتهما','3-5 الكربون والسيليكون ومركباتهما','3-6 الفلزات القلوية ومركباتها','3-7 الفلزات القلوية الترابية ومركباتها','3-8 الفلزات الممثلة خارج المجموعتين 1 و2','3-9 العناصر الانتقالية ومركباتها (1) الحديد والنحاس والفضة','3-10 العناصر الانتقالية ومركباتها (2) الذهب والكروم والمنجنيز','3-11 تفاعلات الترسيب وفصل أيونات الفلزات']},
-      {t:'الجزء الثاني — الفصل الرابع: المركبات العضوية',l:['4-1 الروابط التساهمية','4-2 خصائص وتركيب المركبات العضوية','4-3 تحديد الصيغ البنائية للمركبات العضوية','4-4 الهيدروكربونات المشبعة','4-5 الهيدروكربونات غير المشبعة (1) الألكينات','4-6 الهيدروكربونات غير المشبعة (2) الألكاينات','4-7 الكحولات والإيثرات','4-8 الألدهيدات والكيتونات','4-9 الأحماض الكربوكسيلية','4-10 الإسترات','4-11 الدهون والزيوت / الصابون','4-12 الهيدروكربونات الأروماتية','4-13 الفينولات والأحماض الأروماتية الكربوكسيلية','4-14 الأمينات الأروماتية ومركبات الآزو','4-15 فصل المركبات الأروماتية']}
-    ],
-    q:[{q:'القاعدة التي تنص على أنه إذا حدث تغير في أحد العوامل المؤثرة على نظام متزن فإن النظام ينشط في الاتجاه الذي يقلل من أثر هذا التغير:',o:['مبدأ لوشاتلييه','قانون فاراداي','قانون هس','مبدأ أفوجادرو'],a:0,e:'مبدأ لوشاتلييه يفسر إزاحة موضع الاتزان عند تغير التركيز أو الضغط أو الحرارة.'}]
-  },
-  '💻 البرمجة والذكاء الاصطناعي':{
-    u:[
-      {t:'الترم الأول — الوحدة 1: تكنولوجيا المعلومات والمجتمع',l:['1-1 تطور تكنولوجيا المعلومات والتحول الاجتماعي','1-2 كيف يعمل الذكاء الاصطناعي','1-3 الذكاء الاصطناعي في الحياة اليومية والصناعة','1-4 القضايا الأخلاقية المتعلقة بالذكاء الاصطناعي']},
-      {t:'الترم الأول — الوحدة 2: الأمن السيبراني وإدارة المخاطر',l:['2-1 تقنيات التشفير والمصادقة','2-2 تصميم أمان الشبكات','2-3 الاستجابة للحوادث وإدارة المخاطر']},
-      {t:'الترم الأول — الوحدة 3: تطبيقات الويب',l:['3-1 البنية العامة لتطبيقات الويب','3-2 طرق اتصال تطبيقات الويب','3-3 أساسيات تقنية الواجهة الأمامية']},
-      {t:'الترم الأول — الوحدة 4: تصميم الويب والوسائط',l:['4-1 أنواع الوسائط وخصائصها','4-2 تصميم المعلومات وتجربة المستخدم للمواقع','4-3 طرق تقييم المواقع الإلكترونية','4-4 عملية التحسين التكراري للمواقع']},
-      {t:'الترم الثاني — الوحدة 5: جمع البيانات وتنقيتها',l:['5-1 طرق جمع البيانات ومصادرها','5-2 تنظيف البيانات وتحويلها','5-3 البيانات المفتوحة وواجهات البرمجة API']},
-      {t:'الترم الثاني — الوحدة 6: تحليل البيانات وعرضها',l:['6-1 الاستدلال الإحصائي وتحليل الانحدار','6-2 تصور البيانات وتوصيلها']},
-      {t:'الترم الثاني — الوحدة 7: التعلم الآلي والذكاء الاصطناعي',l:['7-1 أساسيات التعلم الآلي','7-2 الشبكات العصبية والتعلم العميق','7-3 نماذج اللغات الكبيرة والذكاء التوليدي']}
-    ],
-    q:[{q:'أي من مراحل علم البيانات يهتم بتجهيز البيانات وإزالة الأخطاء منها قبل تحليلها؟',o:['تنظيف البيانات','نشر الموقع','تصميم الواجهة','إدارة المخاطر'],a:0,e:'تنظيف البيانات (Data Cleaning) هي مرحلة تجهيز البيانات لضمان دقة التحليل.'}]
-  }
+'🏛️ التاريخ الوطني':{u:[{t:'الوحدة 1: مصر بين الماضي والحاضر',l:['1-1 بناء الدولة المصرية واستمرارها','1-2 الدولة القديمة ومقاومة الاحتلال','1-3 التحولات الكبرى (العصر الوسيط)','1-4 التحولات الكبرى (العصر الحديث)']},{t:'الوحدة 2: تحولات القوة وبناء الوعي',l:['2-1 سياسات الاحتلال في العصر الحديث','2-2 صمود الشعب ومقاومة الاحتلال','2-3 ثورة ٢٣ يوليو والتحولات الكبرى','2-4 الهوية الوطنية والاستعمار الجديد']},{t:'الوحدة 3: مصر وقضايا التحرر الوطني',l:['3-1 التحرر ضد الاحتلال الفرنسي والإيطالي','3-2 التحرر ضد الاحتلال البريطاني والإسباني','3-3 مرتكزات الدور المصري إقليمياً ودولياً','3-4 دور مصر في دعم حركات التحرر']}],q:[{q:'العامل الحاسم في التحول من تجمعات سكانية إلى دولة في مصر القديمة:',o:['جيش قوي','موقع جغرافي','زيادة السكان','سلطة مركزية'],a:3,e:'السلطة المركزية الموحدة بعد توحيد القطرين.'}]},
+'🧪 الكيمياء':{u:[{t:'الجزء 1 — الفصل 1: حالات المادة',l:['1-1 تغيّرات الحالة','1-2 اتزان السائل والبخار والضغط البخاري','1-3 المخطط الطوري','1-4 قوانين الغازات','1-5 معادلة الغاز المثالي','1-6 الضغط الكلي والضغط الجزئي','1-7 الغاز المثالي والغاز الحقيقي','1-8 خواص المحاليل','1-9 ارتفاع درجة الغليان وانخفاض التجمد','1-10 الضغط الأسموزي','1-11 الغرويات','1-12 تركيب البلورات الفلزية','1-13 تركيب البلورات الأيونية']},{t:'الجزء 1 — الفصل 2: التغيّر والاتزان في المادة',l:['2-1 التفاعلات وتغيّرات الإنثالبي','2-2 قانون هس','2-3 الخلية الكهروكيميائية (1) خلية دانيال','2-4 الخلية الكهروكيميائية (2) خلايا متنوعة','2-5 التحليل الكهربائي (1) التفاعلات عند الأقطاب','2-6 التحليل الكهربائي (2) كمية الكهرباء وخليتان','2-7 سرعة التفاعل الكيميائي','2-8 العوامل المؤثرة في سرعة التفاعل','2-9 الاتزان الكيميائي','2-10 مبدأ لوشاتلييه','2-11 اتزان التأين','2-12 الملح والمحاليل المائية','2-13 حاصل الإذابة']},{t:'الجزء 2 — الفصل 3: المواد غير العضوية',l:['3-1 الهيدروجين والغازات النبيلة','3-2 الهالوجينات ومركباتها','3-3 الأكسجين والكبريت ومركباتهما','3-4 النيتروجين والفوسفور ومركباتهما','3-5 الكربون والسيليكون ومركباتهما','3-6 الفلزات القلوية ومركباتها','3-7 الفلزات القلوية الترابية ومركباتها','3-8 الفلزات الممثلة خارج 1 و2','3-9 العناصر الانتقالية (1) الحديد والنحاس والفضة','3-10 العناصر الانتقالية (2) الذهب والكروم والمنجنيز','3-11 تفاعلات الترسيب وفصل أيونات الفلزات']},{t:'الجزء 2 — الفصل 4: المركبات العضوية',l:['4-1 الروابط التساهمية','4-2 خصائص وتركيب المركبات العضوية','4-3 تحديد الصيغ البنائية للمركبات العضوية','4-4 الهيدروكربونات المشبعة','4-5 الهيدروكربونات غير المشبعة (1) الألكينات','4-6 الهيدروكربونات غير المشبعة (2) الألكاينات','4-7 الكحولات والإيثرات','4-8 الألدهيدات والكيتونات','4-9 الأحماض الكربوكسيلية','4-10 الإسترات','4-11 الدهون والزيوت / الصابون','4-12 الهيدروكربونات الأروماتية','4-13 الفينولات والأحماض الأروماتية الكربوكسيلية','4-14 الأمينات الأروماتية ومركبات الآزو','4-15 فصل المركبات الأروماتية']}],q:[{q:'القاعدة التي تصف استجابة النظام المتزن لأي تغير في التركيز أو الضغط أو الحرارة:',o:['مبدأ لوشاتلييه','قانون فاراداي','قانون هس','مبدأ أفوجادرو'],a:0,e:'مبدأ لوشاتلييه يفسر إزاحة موضع الاتزان لتقليل أثر التغير.'}]},
+'💻 البرمجة والذكاء الاصطناعي':{u:[{t:'الترم 1 — الوحدة 1: تكنولوجيا المعلومات والمجتمع',l:['1-1 تطور تكنولوجيا المعلومات والتحول الاجتماعي','1-2 كيف يعمل الذكاء الاصطناعي','1-3 الذكاء الاصطناعي في الحياة اليومية','1-4 القضايا الأخلاقية للذكاء الاصطناعي']},{t:'الترم 1 — الوحدة 2: الأمن السيبراني وإدارة المخاطر',l:['2-1 تقنيات التشفير والمصادقة','2-2 تصميم أمان الشبكات','2-3 الاستجابة للحوادث وإدارة المخاطر']},{t:'الترم 1 — الوحدة 3: تطبيقات الويب',l:['3-1 البنية العامة لتطبيقات الويب','3-2 طرق اتصال تطبيقات الويب','3-3 أساسيات تقنية الواجهة الأمامية']},{t:'الترم 1 — الوحدة 4: تصميم الويب والوسائط',l:['4-1 أنواع الوسائط وخصائصها','4-2 تصميم المعلومات وتجربة المستخدم','4-3 طرق تقييم المواقع الإلكترونية','4-4 عملية التحسين التكراري للمواقع']},{t:'الترم 2 — الوحدة 5: جمع البيانات وتنقيتها',l:['5-1 طرق جمع البيانات ومصادرها','5-2 تنظيف البيانات وتحويلها','5-3 البيانات المفتوحة وواجهات API']},{t:'الترم 2 — الوحدة 6: تحليل البيانات وعرضها',l:['6-1 الاستدلال الإحصائي وتحليل الانحدار','6-2 تصور البيانات وتوصيلها']},{t:'الترم 2 — الوحدة 7: التعلم الآلي والذكاء الاصطناعي',l:['7-1 أساسيات التعلم الآلي','7-2 الشبكات العصبية والتعلم العميق','7-3 نماذج اللغات الكبيرة والذكاء التوليدي']}],q:[{q:'مرحلة تجهيز البيانات وإزالة الأخطاء منها قبل تحليلها تُسمى:',o:['تنظيف البيانات','نشر الموقع','تصميم الواجهة','إدارة المخاطر'],a:0,e:'تنظيف البيانات (Data Cleaning) تضمن دقة نتائج التحليل.'}]}
 };
 function show(i){['p1','p2','p3','p4','p5','p6'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById(i).classList.remove('hide');window.scrollTo(0,0)}
 function go2(){let n=document.getElementById('uname').value.trim();if(!n){alert('اكتب اسمك أولاً!');return}document.getElementById('hi').innerText='أهلاً يا '+n+' 👋';show('p2')}
-function go3(t){
-  document.getElementById('tn').innerText=t;
-  let c=document.getElementById('cl');c.innerHTML='';
-  cs.forEach(m=>{let b=document.createElement('button');b.className='btn bs';b.innerText=m;b.onclick=()=>{cur=m;document.getElementById('sn').innerText=m;show('p4')};c.appendChild(b)});
-  let s=document.getElementById('sl');s.innerHTML='';
+function go3(t){document.getElementById('tn').innerText=t;let c=document.getElementById('cl');c.innerHTML='';cs.forEach(m=>{let b=document.createElement('button');b.className='btn bs';b.innerText=m;b.onclick=()=>{cur=m;document.getElementById('sn').innerText=m;show('p4')};c.appendChild(b)});let s=document.getElementById('sl');s.innerHTML='';sd[t].forEach(m=>{let b=document.createElement('button');b.className='btn bp';b.innerText=m;b.onclick=()=>{cur=m;document.getElementById('sn').innerText=m;show('p4')};s.appendChild(b)});show('p3')}
+function openExp(){document.getElementById('et').innerText='📖 شرح: '+cur;let b=document.getElementById('ec');b.innerHTML='';if(db[cur]&&db[cur].u){db[cur].u.forEach(u=>{b.innerHTML+=`<div class="ut">${u.t}</div>`;u.l.forEach(x=>{b.innerHTML+=`<div class="cd"><b>📌 ${x}</b><br><span style="color:#64748b">سيتم إضافة الشرح قريباً...</span></div>`})})}else{b.innerHTML='<p>جاري إضافة فهرس دروس هذه المادة قريباً ⏳</p>'}show('p5')}
