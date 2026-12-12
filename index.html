@@ -124,3 +124,34 @@ const db={
 };
 function shuffle(arr){return arr.map(v=>({v,r:Math.random()})).sort((a,b)=>a.r-b.r).map(x=>x.v)}
 function show(i){['p1','p2','p3','p4','p5','p6'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById(i).classList.remove('hide');window.scrollTo(0,0)}
+function openExm(){
+qIdx=0;qScore=0;
+let raw=(db[cur]&&db[cur].q)?db[cur].q:new Array();
+curExam=shuffle(raw).slice(0,10);
+document.getElementById('xt').innerText='📝 امتحان وحل: '+cur;
+renderQ();show('p6');
+}
+function renderQ(){
+let b=document.getElementById('xc');b.innerHTML='';
+if(!curExam.length){b.innerHTML='<p>جاري إضافة أسئلة الامتحانات قريباً ⏳</p>';return}
+if(qIdx>=curExam.length){
+b.innerHTML=`<div class="qc" style="text-align:center"><h2>انتهى الامتحان 🎉</h2><p style="font-size:18px;color:#166534;font-weight:bold">نتيجتك: ${qScore} من ${curExam.length}</p><button class="btn" onclick="openExm()">امتحان جديد بأسئلة متغيرة 🔄</button></div>`;
+return;
+}
+let item=curExam[qIdx],answered=false;
+let correctText=item.o[item.a];
+let mixedOpts=shuffle(item.o);
+b.innerHTML=`<div class="prog">السؤال ${qIdx+1} من ${curExam.length}</div>`;
+let c=document.createElement('div');c.className='qc';c.innerHTML=`<b>❓ ${item.q}</b>`;
+let n=document.createElement('p');n.style.cssText='color:#166534;font-weight:bold;margin-top:8px;display:none';n.innerText='💡 '+item.e;
+let nxt=document.createElement('button');nxt.className='btn hide';nxt.innerText=(qIdx+1<curExam.length)?'السؤال التالي ⬅️':'عرض النتيجة النهائية 🏆';nxt.onclick=()=>{qIdx++;renderQ()};
+mixedOpts.forEach(opt=>{
+let btn=document.createElement('button');btn.className='ob';btn.innerText=opt;
+btn.onclick=()=>{if(answered)return;answered=true;if(opt===correctText){btn.style.background='#bbf7d0';qScore++}else{btn.style.background='#fecaca'}n.style.display='block';nxt.classList.remove('hide')};
+c.appendChild(btn);
+});
+c.appendChild(n);b.appendChild(c);b.appendChild(nxt);
+}
+</script>
+</body>
+</html>
