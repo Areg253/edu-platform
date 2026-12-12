@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أُفُق | OFOQ — منصتك للتفوق</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --secondary: #0ea5e9;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+        * { box-sizing: border-box; font-family: 'Cairo', sans-serif; margin: 0; padding: 0; }
+        body { background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 100%); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
+        header { background: var(--card-bg); padding: 15px 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 24px; font-weight: 800; color: var(--primary); }
+        .logo span { color: var(--secondary); font-size: 14px; font-weight: 600; margin-right: 8px; }
+        main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .container { background: var(--card-bg); width: 100%; max-width: 550px; padding: 35px 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(79, 70, 229, 0.1); text-align: center; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        h1 { font-size: 26px; margin-bottom: 10px; color: var(--primary-dark); }
+        p { color: var(--text-muted); margin-bottom: 25px; font-size: 16px; }
+        input { width: 100%; padding: 14px; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 16px; margin-bottom: 20px; text-align: center; outline: none; transition: 0.3s; }
+        input:focus { border-color: var(--primary); }
+        .btn { background: var(--primary); color: white; border: none; padding: 14px 28px; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; width: 100%; transition: 0.3s; margin-bottom: 10px; }
+        .btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 20px; }
+        .card-btn { background: #f1f5f9; border: 2px solid transparent; padding: 18px 12px; border-radius: 14px; cursor: pointer; font-weight: 700; font-size: 16px; color: var(--text-main); transition: 0.3s; }
+        .card-btn:hover { border-color: var(--primary); background: #eef2ff; color: var(--primary); }
+        .btn-back { background: transparent; color: var(--text-muted); border: 1px solid #cbd5e1; padding: 10px 20px; border-radius: 10px; cursor: pointer; font-weight: 600; margin-top: 10px; }
+        .btn-back:hover { background: #f1f5f9; color: var(--text-main); }
+        .hidden { display: none; }
+        .lesson-box { text-align: right; background: #f8fafc; padding: 15px; border-radius: 12px; margin-bottom: 12px; border-right: 4px solid var(--primary); }
+        .lesson-box h4 { margin-bottom: 5px; color: var(--primary-dark); }
+        .lesson-box a { display: inline-block; margin-top: 8px; color: var(--secondary); text-decoration: none; font-weight: 700; font-size: 14px; }
+        footer { text-align: center; padding: 15px; font-size: 14px; color: var(--text-muted); background: rgba(255,255,255,0.6); }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">أُفُق | OFOQ <span>منصتك للتفوق</span></div>
+    <div id="userBadge" style="font-weight: 700; color: var(--primary);"></div>
+</header>
+
+<main>
+    <!-- الشاشة 1: إدخال الاسم -->
+    <div id="screen1" class="container">
+        <h1>أهلاً بك في أُفُق ✨</h1>
+        <p>منصة منهج الصف الثاني الثانوي (نظام البكالوريا) — أدخل اسمك للبدء</p>
+        <input type="text" id="studentNameInput" placeholder="اكتب اسمك هنا...">
+        <button class="btn" onclick="startJourney()">ابدأ رحلتك الآن</button>
+    </div>
+
+    <!-- الشاشة 2: اختيار المسار -->
+    <div id="screen2" class="container hidden">
+        <h1 id="greetingTitle">مرحباً بك!</h1>
+        <p>اختر مسارك في تانية ثانوي (بكالوريا):</p>
+        <div class="grid">
+            <div class="card-btn" onclick="selectTrack('الطب وعلوم الحياة 🧬')">الطب وعلوم الحياة 🧬</div>
+            <div class="card-btn" onclick="selectTrack('الهندسة وعلوم الحاسب 💻')">الهندسة وعلوم الحاسب 💻</div>
+            <div class="card-btn" onclick="selectTrack('الأعمال والاقتصاد 📊')">الأعمال والاقتصاد 📊</div>
+            <div class="card-btn" onclick="selectTrack('الآداب والفنون 📚')">الآداب والفنون 📚</div>
+        </div>
+        <button class="btn-back" onclick="showScreen('screen1')">تغيير الاسم</button>
+    </div>
+
+    <!-- الشاشة 3: اختيار المادة -->
+    <div id="screen3" class="container hidden">
+        <h1 id="trackTitle">المواد الدراسية</h1>
+        <p>اختر المادة لعرض الدروس والمراجعات:</p>
+        <div id="subjectsGrid" class="grid"></div>
+        <button class="btn-back" onclick="showScreen('screen2')">رجوع للمسارات</button>
+    </div>
+
+    <!-- الشاشة 4: محتوى المادة -->
+    <div id="screen4" class="container hidden">
+        <h1 id="subjectTitle">محتوى المادة</h1>
+        <p>الدروس والملخصات المتاحة حالياً:</p>
+        <div class="lesson-box">
+            <h4>📌 الدرس الأول: مدخل إلى المنهج</h4>
+            <p style="margin-bottom:5px; font-size:14px;">شرح مبسط لأهم مفاهيم الوحدة الأولى.</p>
+            <a href="#" onclick="alert('هنا يمكنكِ وضع رابط فيديو يوتيوب أو ملف PDF للشرح!')">مشاهدة الشرح ⬅️</a>
+        </div>
+        <div class="lesson-box">
+            <h4>📝 اختبار تفاعلي سريع</h4>
+            <p style="margin-bottom:5px; font-size:14px;">اختبر فهمك للدرس الأول في 5 دقائق.</p>
+            <a href="#" onclick="startQuiz()">ابدأ الاختبار الآن ⬅️</a>
+        </div>
+        <button class="btn-back" onclick="showScreen('screen3')">رجوع للمواد</button>
+    </div>
+
+    <!-- الشاشة 5: اختبار تفاعلي تجريبي -->
+    <div id="screen5" class="container hidden">
+        <h1>اختبار سريع 🎯</h1>
+        <p id="quizQuestion">سؤال تجريبي: ما هي وحدة بناء الكائن الحي؟</p>
+        <div class="grid">
+            <button class="card-btn" onclick="checkAnswer(true)">الخلية</button>
+            <button class="card-btn" onclick="checkAnswer(false)">الذرة</button>
+        </div>
+        <button class="btn-back" onclick="showScreen('screen4')">إنهاء الاختبار</button>
+    </div>
+</main>
+
+<footer>
+    © 2026 — أُفُق | OFOQ — إعداد وتطوير: <strong>أريج</strong>
+</footer>
+
+<script>
+    const trackSubjects = {
+        'الطب وعلوم الحياة 🧬': ['اللغة العربية', 'اللغة الإنجليزية', 'الأحياء المتقدمة', 'الكيمياء', 'الفيزياء'],
+        'الهندسة وعلوم الحاسب 💻': ['اللغة العربية', 'الرياضيات المتقدمة', 'الفيزياء', 'علوم الحاسب والبرمجة'],
+        'الأعمال والاقتصاد 📊': ['اللغة العربية', 'الاقتصاد', 'المحاسبة والإدارة', 'الرياضيات التطبيقية'],
+        'الآداب والفنون 📚': ['اللغة العربية', 'التاريخ', 'الجغرافيا', 'علم النفس والاجتماع']
+    };
+
+    window.onload = function() {
+        const savedName = localStorage.getItem('ofoq_student_name');
+        if (savedName) {
+            document.getElementById('studentNameInput').value = savedName;
+        }
+    };
+
+    function showScreen(screenId) {
+        ['screen1', 'screen2', 'screen3', 'screen4', 'screen5'].forEach(id => {
+            document.getElementById(id).classList.add('hidden');
+        });
+        document.getElementById(screenId).classList.remove('hidden');
+    }
+
+    function startJourney() {
+        const name = document.getElementById('studentNameInput').value.trim();
+        if (!name) { alert('من فضلك اكتب اسمك أولاً يا بطل!'); return; }
+        localStorage.setItem('ofoq_student_name', name);
+        document.getElementById('greetingTitle').innerText = 'أهلاً بك يا ' + name + ' 👋';
+        document.getElementById('userBadge').innerText = 'طالب: ' + name;
+        showScreen('screen2');
+    }
+
+    function selectTrack(trackName) {
+        document.getElementById('trackTitle').innerText = trackName;
+        const grid = document.getElementById('subjectsGrid');
+        grid.innerHTML = '';
+        trackSubjects[trackName].forEach(sub => {
+            const btn = document.createElement('div');
+            btn.className = 'card-btn';
+            btn.innerText = sub;
+            btn.onclick = () => openSubject(sub);
+            grid.appendChild(btn);
+        });
+        showScreen('screen3');
+    }
+
+    function openSubject(subjectName) {
+        document.getElementById('subjectTitle').innerText = 'مادة: ' + subjectName;
+        showScreen('screen4');
+    }
+
+    function startQuiz() {
+        showScreen('screen5');
+    }
+
+    function checkAnswer(isCorrect) {
+        if (isCorrect) {
+            alert('إجابة صحيحة! أحسنت 🎉');
+        } else {
+            alert('إجابة غير صحيحة، حاول مرة أخرى!');
+        }
+    }
+</script>
+
+</body>
+</html>
