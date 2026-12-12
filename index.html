@@ -11,16 +11,11 @@
   p { color: #64748b; font-size: 14px; margin-bottom: 18px; }
   input { width: 85%; padding: 12px; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 16px; text-align: center; margin-bottom: 15px; }
   .btn { background: #4338ca; color: white; border: none; padding: 13px 20px; border-radius: 12px; font-size: 15px; font-weight: bold; cursor: pointer; width: 92%; margin: 6px 0; display: inline-block; }
-  
-  /* شبكة الأزرار المتجاورة (جنب بعض) */
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 15px 0; }
-  
   .grid-card { background: #f8fafc; color: #1e293b; border: 2px solid #e2e8f0; padding: 20px 10px; border-radius: 15px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
   .grid-card:hover { border-color: #4338ca; background: #eef2ff; }
-  
   .card-explain { background: #eef2ff; color: #3730a3; border-color: #818cf8; min-height: 110px; font-size: 16px; }
   .card-exam { background: #f0fdf4; color: #166534; border-color: #4ade80; min-height: 110px; font-size: 16px; }
-
   .btn-sub { background: #f8fafc; color: #1e293b; border: 1px solid #cbd5e1; text-align: right; padding-right: 18px; }
   .btn-spec { background: #fefce8; color: #854d0e; border: 1px solid #fde047; text-align: right; padding-right: 18px; }
   .btn-back { background: #94a3b8; font-size: 14px; width: auto; padding: 8px 20px; margin-top: 15px; }
@@ -33,7 +28,6 @@
 </head>
 <body>
 
-<!-- 1. الترحيب -->
 <div id="p1" class="box">
   <h1>أهلاً بك في منصة أُفُق ✨</h1>
   <p>منهج الصف الثاني الثانوي (البكالوريا المصرية) — اكتب اسمك للبدء</p>
@@ -41,7 +35,6 @@
   <button class="btn" onclick="go2()">ابدأ الآن 🚀</button>
 </div>
 
-<!-- 2. المسارات (جنب بعض 2×2) -->
 <div id="p2" class="box hide">
   <h1 id="hi">مرحباً بك!</h1>
   <p>اختر مسارك الدراسي:</p>
@@ -54,7 +47,6 @@
   <button class="btn btn-back" onclick="show('p1')">تغيير الاسم</button>
 </div>
 
-<!-- 3. المواد -->
 <div id="p3" class="box hide">
   <h1 id="trackName">المواد المقررة</h1>
   <div id="commonList"></div>
@@ -62,7 +54,6 @@
   <button class="btn btn-back" onclick="show('p2')">رجوع للمسارات</button>
 </div>
 
-<!-- 4. اختيار: شرح أم امتحان وحل؟ (جنب بعض) -->
 <div id="p4" class="box hide">
   <h1 id="subName">المادة</h1>
   <p>اختر القسم الذي تريده:</p>
@@ -79,14 +70,12 @@
   <button class="btn btn-back" onclick="show('p3')">رجوع للمواد</button>
 </div>
 
-<!-- 5. صفحة الشرح -->
 <div id="p5" class="box hide">
   <h1 id="expTitle">الشرح والدروس</h1>
   <div id="expContent"></div>
   <button class="btn btn-back" onclick="show('p4')">رجوع</button>
 </div>
 
-<!-- 6. صفحة الامتحان والحل -->
 <div id="p6" class="box hide">
   <h1 id="examTitle">الامتحانات والحل</h1>
   <div id="examContent"></div>
@@ -96,7 +85,7 @@
 <div class="footer">© 2026 — منصة أُفُق — إعداد وتطوير: <b>أريج</b></div>
 
 <script>
-  const commonSubjects = ['🏛️ التاريخ المصري', '📘 اللغة العربية', '🌍 اللغة الأجنبية الأولى', '🕌 التربية الدينية'];
+  const commonSubjects = ['🏛️ التاريخ الوطني', '📘 اللغة العربية', '🌍 اللغة الأجنبية الأولى', '🕌 التربية الدينية'];
   const specData = {
     'الطب وعلوم الحياة 🧬': ['⚡ الفيزياء', '📐 الرياضيات'],
     'الهندسة وعلوم الحاسب 💻': ['🧪 الكيمياء', '💻 البرمجة والذكاء الاصطناعي'],
@@ -107,15 +96,15 @@
   let currentSub = '';
 
   const dataDB = {
-    '🏛️ التاريخ المصري': {
+    '🏛️ التاريخ الوطني': {
       lessons: [
-        { title: 'الدرس الأول: بناء الدولة المصرية واستمرارها عبر التاريخ', text: 'في انتظار إضافة نقاط الدرس من كتابك...' },
-        { title: 'الدرس الثاني: الدولة المصرية القديمة ومقاومة الاحتلال', text: 'في انتظار إضافة نقاط الدرس من كتابك...' },
-        { title: 'الدرس الثالث: التحولات الكبرى في مصر (العصر الوسيط)', text: 'في انتظار إضافة نقاط الدرس من كتابك...' },
-        { title: 'الدرس الرابع: التحولات الكبرى في مصر (العصر الحديث)', text: 'في انتظار إضافة نقاط الدرس من كتابك...' }
+        { title: 'الدرس الأول: بناء الدولة المصرية واستمرارها عبر التاريخ', text: 'جاهز لإضافة الملخص...' },
+        { title: 'الدرس الثاني: الدولة المصرية القديمة ومقاومة الاحتلال', text: 'جاهز لإضافة الملخص...' },
+        { title: 'الدرس الثالث: التحولات الكبرى في مصر (العصر الوسيط)', text: 'جاهز لإضافة الملخص...' },
+        { title: 'الدرس الرابع: التحولات الكبرى في مصر (العصر الحديث)', text: 'جاهز لإضافة الملخص...' }
       ],
       exams: [
-        { q: 'سؤال تجريبي: هل شكل الأزرار المتجاورة أفضل الآن؟', opts: ['نعم، ممتاز جداً', 'يحتاج تعديل'], ans: 0, explain: 'الحل: عرض البطاقات بجانب بعضها يسهل التصفح على التابلت.' }
+        { q: 'العامل الحاسم في التحول من تجمعات سكانية إلى دولة في مصر القديمة هو:', opts: ['وجود جيش قوي', 'الموقع الجغرافي', 'زيادة السكان', 'وجود سلطة مركزية'], ans: 3, explain: 'الإجابة الصحيحة: وجود سلطة مركزية موحدة بعد توحيد القطرين.' }
       ]
     }
   };
