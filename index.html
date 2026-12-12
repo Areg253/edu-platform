@@ -67,7 +67,7 @@ const defaultDB={
 '💼 إدارة الأعمال':{u:[{t:'الوحدة 1 و 2: مبادئ الإدارة والتخطيط',l:[{n:'وظائف الإدارة والتسويق والموارد البشرية',d:'سيتم إضافة الشرح...'}],q:[{q:'أولى وظائف العملية الإدارية:',o:['التخطيط','التنظيم','التوجيه','الرقابة'],e:'التخطيط يسبق التنفيذ.'}]}]},
 '🧠 علم النفس':{u:[{t:'الوحدة 1 و 2: أسس علم النفس والدوافع',l:[{n:'نشأة علم النفس، الدوافع، الانفعالات، والإدراك',d:'سيتم إضافة الشرح...'}],q:[{q:'مؤسس أول معمل لعلم النفس التجريبي:',o:['فيلهلم فونت','فرويد','بافلوف','بياجيه'],e:'أسسه فونت 1879م.'}]}]}
 };
-  let db=JSON.parse(localStorage.getItem('ofoq_v4'))||defaultDB;
+let _s=JSON.parse(localStorage.getItem('ofoq_v4')||'null');let db=(_s&&Object.keys(_s).length)?_s:defaultDB;
 function save(){localStorage.setItem('ofoq_v4',JSON.stringify(db))}
 function shuffle(a){return a.map(v=>({v,r:Math.random()})).sort((x,y)=>x.r-y.r).map(z=>z.v)}
 function show(i){['p1','p2','p3','p4','p5','p6','pAdm'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById(i).classList.remove('hide');window.scrollTo(0,0)}
