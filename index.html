@@ -4,113 +4,153 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>أُفُق | منصة أريج</title>
-  <link href="https://googleapis.com" rel="stylesheet">
+<link href="https://googleapis.com" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{font-family:'Cairo',Tahoma,sans-serif;background:linear-gradient(135deg,#eef2ff 0%,#e0f2fe 100%);min-height:100vh;margin:0;padding:0 12px 25px;text-align:center;color:#1e293b}
-.nav{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);max-width:540px;margin:0 auto 14px;padding:10px 14px;border-radius:0 0 18px 18px;box-shadow:0 4px 15px rgba(67,56,202,.08);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50}
-.nav-brand{font-weight:800;color:#4338ca;font-size:16px}
-.nav-btns{display:flex;gap:6px;align-items:center}
-.nbtn{background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe;padding:6px 10px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
-.box{background:#fff;max-width:540px;margin:14px auto;padding:22px 16px;border-radius:22px;box-shadow:0 10px 25px rgba(30,41,59,.07)}
-h1{color:#3730a3;font-size:21px;margin:0 0 8px;font-weight:800}
-p{color:#64748b;font-size:14px;margin:0 0 15px}
-input,select,textarea{width:92%;padding:11px 12px;border:2px solid #e2e8f0;border-radius:12px;font-size:14px;margin-bottom:10px;font-family:inherit;outline:none}
-input:focus,select:focus,textarea:focus{border-color:#6366f1}
-.btn{background:linear-gradient(135deg,#4f46e5,#3730a3);color:#fff;border:none;padding:12px;border-radius:13px;font-size:15px;font-weight:700;cursor:pointer;width:92%;margin:5px 0;font-family:inherit;box-shadow:0 4px 12px rgba(79,70,229,.22)}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
-.gc{background:#f8fafc;color:#1e293b;border:2px solid #e2e8f0;padding:18px 8px;border-radius:16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
-.ce{background:#eef2ff;color:#3730a3;border-color:#a5b4fc;min-height:100px}
-.cx{background:#f0fdf4;color:#166534;border-color:#86efac;min-height:100px}
-.bs{background:#f8fafc;color:#1e293b;border:1px solid #cbd5e1;text-align:right;padding-right:15px;box-shadow:none}
-.bp{background:#fefce8;color:#854d0e;border:1px solid #fde047;text-align:right;padding-right:15px;box-shadow:none}
-.bb{background:#64748b;font-size:13px;width:auto;padding:8px 18px;margin-top:12px;box-shadow:none}
+body{font-family:'Cairo',Tahoma,sans-serif;background:linear-gradient(135deg,#f0f4ff 0%,#e6f4f1 100%);min-height:100vh;margin:0;padding:15px 12px 30px;text-align:center;color:#1e293b}
+.menu-btn{position:fixed;top:15px;right:15px;background:#4338ca;color:#fff;border:none;width:44px;height:44px;border-radius:14px;font-size:20px;cursor:pointer;box-shadow:0 4px 15px rgba(67,56,202,.3);z-index:100;display:flex;align-items:center;justify-content:center}
+.side{position:fixed;top:0;right:-290px;width:275px;height:100vh;background:#fff;box-shadow:-5px 0 25px rgba(0,0,0,.15);z-index:200;transition:.3s ease;padding:20px 15px;overflow-y:auto;text-align:right}
+.side.open{right:0}
+.overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(15,23,42,.4);backdrop-filter:blur(2px);z-index:150;display:none}
+.overlay.show{display:block}
+.close-side{background:#f1f5f9;color:#475569;border:none;padding:6px 12px;border-radius:8px;font-family:inherit;font-weight:700;cursor:pointer;float:left}
+.s-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px;margin-top:12px;text-align:center}
+.st-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
+.st-box{background:#fff;padding:8px 4px;border-radius:10px;border:1px solid #e2e8f0}
+.st-n{font-size:16px;font-weight:800;color:#4338ca}
+.st-l{font-size:11px;color:#64748b}
+.t-num{font-size:28px;font-weight:800;color:#3730a3;margin:5px 0;letter-spacing:1px}
+.box{background:rgba(255,255,255,.95);max-width:520px;margin:45px auto 15px;padding:24px 18px;border-radius:24px;box-shadow:0 12px 30px rgba(30,41,59,.07);border:1px solid rgba(255,255,255,.8)}
+h1{color:#3730a3;font-size:22px;margin:0 0 8px;font-weight:800}
+p{color:#64748b;font-size:14px;margin:0 0 16px}
+input,select,textarea{width:92%;padding:11px 14px;border:2px solid #e2e8f0;border-radius:13px;font-size:14px;margin-bottom:10px;font-family:inherit;outline:none;transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:#6366f1;background:#fafbff}
+.btn{background:linear-gradient(135deg,#4f46e5,#3730a3);color:#fff;border:none;padding:13px;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;width:92%;margin:5px 0;font-family:inherit;box-shadow:0 4px 14px rgba(79,70,229,.25)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.gc{background:#fff;color:#1e293b;border:2px solid #e2e8f0;padding:20px 10px;border-radius:18px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 4px 10px rgba(0,0,0,.02)}
+.ce{background:#eef2ff;color:#3730a3;border-color:#a5b4fc;min-height:105px}
+.cx{background:#f0fdf4;color:#166534;border-color:#86efac;min-height:105px}
+.bs{background:#f8fafc;color:#1e293b;border:1px solid #cbd5e1;text-align:right;padding-right:16px;box-shadow:none}
+.bp{background:#fefce8;color:#854d0e;border:1px solid #fde047;text-align:right;padding-right:16px;box-shadow:none}
+.bb{background:#64748b;font-size:13px;width:auto;padding:8px 20px;margin-top:12px;box-shadow:none}
 .del{background:#ef4444;color:#fff;border:none;padding:4px 10px;border-radius:8px;font-size:11px;cursor:pointer;float:left;font-family:inherit}
 .hide{display:none}
-.ut{background:#e0e7ff;color:#3730a3;padding:8px 12px;border-radius:10px;font-weight:700;font-size:13px;text-align:right;margin:14px 0 6px}
-.cd{background:#f8fafc;border-right:4px solid #4f46e5;border-radius:12px;padding:11px 13px;margin-bottom:8px;text-align:right;font-size:13px;line-height:1.7}
-.qc{background:#f0fdf4;padding:15px;border-radius:14px;text-align:right;margin-bottom:10px;border:1px solid #bbf7d0}
-.ob{display:block;width:100%;text-align:right;background:#fff;border:1px solid #cbd5e1;padding:10px 12px;border-radius:10px;margin-top:7px;cursor:pointer;font-size:14px;font-family:inherit}
-.prog{background:#e0e7ff;color:#3730a3;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700;display:inline-block;margin-bottom:10px}
-.ft{margin-top:22px;font-size:12px;color:#64748b}
-.st-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}
-.st-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 6px}
-.st-num{font-size:18px;font-weight:800;color:#4338ca}
-.timer-num{font-size:34px;font-weight:800;color:#3730a3;margin:8px 0;letter-spacing:2px}
+.ut{background:#e0e7ff;color:#3730a3;padding:8px 14px;border-radius:11px;font-weight:700;font-size:13px;text-align:right;margin:14px 0 8px}
+.cd{background:#f8fafc;border-right:4px solid #4f46e5;border-radius:12px;padding:12px 14px;margin-bottom:8px;text-align:right;font-size:13px;line-height:1.7}
+.qc{background:#f0fdf4;padding:16px;border-radius:16px;text-align:right;margin-bottom:10px;border:1px solid #bbf7d0}
+.ob{display:block;width:100%;text-align:right;background:#fff;border:1px solid #cbd5e1;padding:11px 14px;border-radius:11px;margin-top:8px;cursor:pointer;font-size:14px;font-family:inherit}
+.prog{background:#e0e7ff;color:#3730a3;padding:5px 15px;border-radius:20px;font-size:12px;font-weight:700;display:inline-block;margin-bottom:10px}
+.ft{margin-top:25px;font-size:12px;color:#64748b}
+.nbtn{background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe;padding:6px 10px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
 </style>
 </head>
 <body>
-<div class="nav"><div class="nav-brand">✨ أُفُق <span id="navUser" style="font-size:12px;color:#64748b;font-weight:600"></span></div><div class="nav-btns"><button class="nbtn" onclick="togglePanel('pomoBox')">⏱️ بومودورو</button><button class="nbtn" onclick="togglePanel('statBox')">📊 إحصائياتي</button></div></div>
-<div id="pomoBox" class="box hide"><h1>⏱️ مؤقت بومودورو</h1><p id="pomoMode">جلسة تركيز (25 دقيقة)</p><div class="timer-num" id="pomoDisplay">25:00</div><button class="btn" style="width:auto;padding:9px 20px" onclick="startPomo()">▶️ ابدأ</button><button class="btn bb" onclick="pausePomo()">⏸️ إيقاف</button><button class="btn bb" onclick="resetPomo()">🔄 إعادة</button><br><button class="btn bb" style="background:#0284c7" onclick="switchPomo()">تبديل: تركيز 25د / راحة 5د</button><button class="btn bb" onclick="togglePanel('pomoBox')">إغلاق</button></div>
-<div id="statBox" class="box hide"><h1>📊 إحصائيات الطالب</h1><p id="statName">سجّل اسمك أولاً لمتابعة تقدمك</p><div class="st-grid"><div class="st-card"><div class="st-num" id="stExams">0</div><div>امتحانات</div></div><div class="st-card"><div class="st-num" id="stAvg">0%</div><div>متوسط الدرجات</div></div><div class="st-card"><div class="st-num" id="stPomo">0</div><div>جلسات تركيز</div></div></div><button class="btn bb" onclick="togglePanel('statBox')">إغلاق</button></div>
-<div id="p1" class="box"><h1>أهلاً بك في منصة أُفُق ✨</h1><p>منهج الصف الثاني الثانوي (البكالوريا المصرية) — اكتب اسمك للبدء</p><input type="text" id="uname" placeholder="اكتب اسمك هنا..." style="text-align:center"><button class="btn" onclick="go2()">ابدأ الآن 🚀</button></div>
+<button class="menu-btn" onclick="toggleSide()">☰</button>
+<div class="overlay" id="ov" onclick="toggleSide()"></div>
+<div class="side" id="sdPanel">
+  <button class="close-side" onclick="toggleSide()">✕ إغلاق</button>
+  <h2 style="color:#4338ca;font-size:18px;margin:0 0 15px">✨ أُفُق</h2>
+  <div class="s-card">
+    <div style="font-weight:800;color:#1e293b;font-size:15px" id="sName">مرحباً بك يا بطل 👋</div>
+    <div style="font-size:12px;color:#64748b;margin-top:2px" id="sTrack">لم يتم اختيار مسار بعد</div>
+    <div class="st-grid">
+      <div class="st-box"><div class="st-n" id="stEx">0</div><div class="st-l">امتحانات</div></div>
+      <div class="st-box"><div class="st-n" id="stAv">0%</div><div class="st-l">المتوسط</div></div>
+      <div class="st-box"><div class="st-n" id="stPm">0</div><div class="st-l">جلسات</div></div>
+    </div>
+  </div>
+  <div class="s-card">
+    <div style="font-weight:800;color:#3730a3;font-size:14px">⏱️ مؤقت بومودورو</div>
+    <div style="font-size:12px;color:#64748b" id="pMode">جلسة تركيز (25د)</div>
+    <div class="t-num" id="pDisp">25:00</div>
+    <div style="display:flex;gap:4px;justify-content:center;align-items:center;margin-bottom:8px;font-size:12px">
+      <span>تركيز:</span><input type="number" id="wMin" value="25" min="1" max="180" style="width:48px;padding:4px;margin:0;text-align:center">
+      <span>راحة:</span><input type="number" id="bMin" value="5" min="1" max="60" style="width:48px;padding:4px;margin:0;text-align:center">
+      <button class="nbtn" onclick="applyP()">ضبط</button>
+    </div>
+    <button class="nbtn" style="background:#4338ca;color:#fff" onclick="startP()">▶️ ابدأ</button>
+    <button class="nbtn" onclick="pauseP()">⏸️ إيقاف</button>
+    <button class="nbtn" onclick="resetP()">🔄</button>
+    <button class="nbtn" style="width:100%;margin-top:6px" onclick="switchP()">تبديل: تركيز / راحة</button>
+  </div>
+</div>
+<div id="p1" class="box"><h1>أهلاً بك في أُفُق ✨</h1><p>منهج الصف الثاني الثانوي — اكتب اسمك للبدء</p><input type="text" id="uname" placeholder="اكتب اسمك هنا..." style="text-align:center"><button class="btn" onclick="go2()">ابدأ الآن 🚀</button></div>
 <div id="p2" class="box hide"><h1 id="hi">مرحباً بك!</h1><p>اختر مسارك الدراسي:</p><div class="g2"><button class="gc" onclick="go3('الطب وعلوم الحياة 🧬')">🧬<br>الطب وعلوم الحياة</button><button class="gc" onclick="go3('الهندسة وعلوم الحاسب 💻')">💻<br>الهندسة وعلوم الحاسب</button><button class="gc" onclick="go3('الأعمال 📊')">📊<br>الأعمال</button><button class="gc" onclick="go3('الآداب والفنون 📚')">📚<br>الآداب والفنون</button></div><button class="btn bb" onclick="show('p1')">تغيير الاسم</button></div>
 <div id="p3" class="box hide"><h1 id="tn">المواد المقررة</h1><div id="cl"></div><div id="sl"></div><button class="btn bb" onclick="show('p2')">رجوع للمسارات</button></div>
-<div id="p4" class="box hide"><h1 id="sn">المادة</h1><p>اختر القسم الذي تريده:</p><div class="g2"><button class="gc ce" onclick="openExp()">📖<br>الشرح والدروس</button><button class="gc cx" onclick="openExm()">📝<br>الامتحان والحل</button></div><button class="btn bb" onclick="show('p3')">رجوع للمواد</button></div>
+<div id="p4" class="box hide"><h1 id="sn">المادة</h1><p>اختر القسم:</p><div class="g2"><button class="gc ce" onclick="openExp()">📖<br>الشرح والدروس</button><button class="gc cx" onclick="openExm()">📝<br>الامتحان والحل</button></div><button class="btn bb" onclick="show('p3')">رجوع للمواد</button></div>
 <div id="p5" class="box hide"><h1 id="et">الشرح والدروس</h1><div id="ec"></div><button class="btn bb" onclick="show('p4')">رجوع</button></div>
 <div id="p6" class="box hide"><h1 id="xt">الامتحانات والحل</h1><div id="xc"></div><button class="btn bb" onclick="show('p4')">رجوع</button></div>
-<div id="pAdm" class="box hide"><h1>إدارة محتوى المنصة 🛠️</h1><p>أضيفي أو احذفي دروساً وأسئلة بسهولة</p><select id="admSub" onchange="fillUnits()"></select><select id="admUnit"></select><hr><input type="text" id="newLTitle" placeholder="عنوان الدرس الجديد..."><textarea id="newLText" rows="2" placeholder="ملخص أو شرح الدرس..."></textarea><button class="btn" onclick="addLesson()">➕ إضافة الدرس</button><hr><input type="text" id="newQ" placeholder="اكتبي السؤال هنا..."><input type="text" id="opt0" placeholder="الإجابة الصحيحة"><input type="text" id="opt1" placeholder="اختيار خاطئ 1"><input type="text" id="opt2" placeholder="اختيار خاطئ 2"><input type="text" id="newExp" placeholder="توضيح الحل النموذجي..."><button class="btn" style="background:#16a34a" onclick="addQ()">➕ إضافة السؤال</button><hr><div class="ut">👥 سجل الطلاب الذين دخلوا المنصة (<span id="vCount">0</span>)</div><div id="vList" style="max-height:150px;overflow-y:auto;text-align:right;font-size:13px;margin-bottom:10px"></div><button class="btn" style="background:#64748b;font-size:13px" onclick="clearVisitors()">مسح سجل الزوار 🧹</button><hr><button class="btn" style="background:#dc2626" onclick="resetAll()">🔄 استعادة البيانات الافتراضية</button><br><button class="btn bb" onclick="show('p1')">خروج من الإدارة</button></div>
+<div id="pAdm" class="box hide">
+  <h1>إدارة محتوى المنصة 🛠️</h1>
+  <p>أضيفي أو احذفي دروساً وأسئلة بسهولة</p>
+  <button class="btn" style="background:#0284c7" onclick="exportData()">📋 نسخ التعديلات لوضعها في الكود</button>
+  <select id="admSub" onchange="fillUnits()"></select>
+  <select id="admUnit"></select><hr>
+  <input type="text" id="newLTitle" placeholder="عنوان الدرس الجديد...">
+  <textarea id="newLText" rows="2" placeholder="ملخص أو شرح الدرس..."></textarea>
+  <button class="btn" onclick="addLesson()">➕ إضافة الدرس</button><hr>
+  <input type="text" id="newQ" placeholder="اكتبي السؤال هنا...">
+  <input type="text" id="opt0" placeholder="الإجابة الصحيحة">
+  <input type="text" id="opt1" placeholder="اختيار خاطئ 1">
+  <input type="text" id="opt2" placeholder="اختيار خاطئ 2">
+  <input type="text" id="newExp" placeholder="توضيح الحل النموذجي...">
+  <button class="btn" style="background:#16a34a" onclick="addQ()">➕ إضافة السؤال</button><hr>
+  <div class="ut">👥 سجل الزوار على هذا الجهاز (<span id="vCount">0</span>)</div>
+  <div id="vList" style="max-height:140px;overflow-y:auto;text-align:right;font-size:13px;margin-bottom:10px"></div>
+  <button class="btn" style="background:#64748b;font-size:13px" onclick="clearVisitors()">مسح سجل الزوار 🧹</button><hr>
+  <button class="btn" style="background:#dc2626" onclick="resetAll()">🔄 استعادة البيانات الافتراضية</button><br>
+  <button class="btn bb" onclick="show('p1')">خروج من الإدارة</button>
+</div>
 <div class="ft">© 2026 — منصة أُفُق — إعداد وتطوير: <b>أريج</b><br><span style="color:#4338ca;cursor:pointer;text-decoration:underline" onclick="openAdm()">⚙️ إدارة المحتوى</span></div>
 <script>
 const cs=['🏛️ التاريخ الوطني','📘 اللغة العربية','🌍 اللغة الأجنبية الأولى','💰 الثقافة المالية'];
 const sd={'الطب وعلوم الحياة 🧬':['⚡ الفيزياء','📐 الرياضيات'],'الهندسة وعلوم الحاسب 💻':['🧪 الكيمياء','💻 البرمجة والذكاء الاصطناعي'],'الأعمال 📊':['🧾 المحاسبة','💼 إدارة الأعمال'],'الآداب والفنون 📚':['🧠 علم النفس','🗣️ اللغة الأجنبية الثانية']};
 let cur='',qIdx=0,qScore=0,curExam=[],curUnitIdx=0,isAdmin=false;
 const defaultDB={
-'🏛️ التاريخ الوطني':{u:[
-{t:'الوحدة 1: مصر بين الماضي والحاضر',l:[{n:'1-1 بناء الدولة المصرية واستمرارها',d:'سيتم إضافة الشرح...'},{n:'1-2 الدولة القديمة ومقاومة الاحتلال',d:'سيتم إضافة الشرح...'},{n:'1-3 التحولات الكبرى (العصر الوسيط)',d:'سيتم إضافة الشرح...'},{n:'1-4 التحولات الكبرى (العصر الحديث)',d:'سيتم إضافة الشرح...'}],q:[{q:'العامل الحاسم في التحول من تجمعات سكانية إلى دولة:',o:['سلطة مركزية','جيش قوي','زيادة السكان','موقع جغرافي'],e:'السلطة المركزية الموحدة.'},{q:'انطلقت حرب التحرير ضد الهكسوس من:',o:['طيبة','منف','أواريس','بوتو'],e:'أمراء طيبة (سقنن رع وكامس وأحمس).'},{q:'أول عاصمة إسلامية في مصر وأفريقيا:',o:['الفسطاط','القطائع','القاهرة','العسكر'],e:'أسسها عمرو بن العاص 641م.'},{q:'أوقف الزحف المغولي في عين جالوت:',o:['سيف الدين قطز','صلاح الدين','الظاهر بيبرس','عمرو بن العاص'],e:'انتصر قطز 1260م.'},{q:'تحولت مصر لولاية عثمانية عام:',o:['1517م','1798م','1805م','1882م'],e:'بعد معركة الريدانية.'}]},
-{t:'الوحدة 2: تحولات القوة وبناء الوعي',l:[{n:'2-1 سياسات الاحتلال',d:'سيتم إضافة الشرح...'},{n:'2-2 صمود الشعب',d:'سيتم إضافة الشرح...'},{n:'2-3 ثورة ٢٣ يوليو',d:'سيتم إضافة الشرح...'},{n:'2-4 الهوية الوطنية',d:'سيتم إضافة الشرح...'}],q:[{q:'قامت ثورة 23 يوليو عام:',o:['1952م','1919م','1956م','1973م'],e:'قادها الضباط الأحرار.'}]},
-{t:'الوحدة 3: قضايا التحرر الوطني',l:[{n:'3-1 التحرر ضد فرنسا وإيطاليا',d:'سيتم إضافة الشرح...'},{n:'3-2 التحرر ضد بريطانيا وإسبانيا',d:'سيتم إضافة الشرح...'},{n:'3-3 الدور المصري إقليمياً',d:'سيتم إضافة الشرح...'},{n:'3-4 دعم حركات التحرر',d:'سيتم إضافة الشرح...'}],q:[]},
-{t:'الوحدة 4: الحرب العالمية 1 و 2',l:[{n:'4-1 مقدمات الحرب الأولى',d:'سيتم إضافة الشرح...'},{n:'4-2 نتائج الحرب الأولى',d:'سيتم إضافة الشرح...'},{n:'4-3 الحرب العالمية الثانية',d:'سيتم إضافة الشرح...'},{n:'4-4 تحولات النظام الدولي',d:'سيتم إضافة الشرح...'}],q:[]},
-{t:'الوحدة 5: فلسطين والصراع العربي الإسرائيلي',l:[{n:'5-1 التقسيم 1947',d:'سيتم إضافة الشرح...'},{n:'5-2 حروب 1948-1967',d:'سيتم إضافة الشرح...'},{n:'5-3 حرب أكتوبر 1973',d:'سيتم إضافة الشرح...'},{n:'5-4 التسوية والانتفاضة',d:'سيتم إضافة الشرح...'}],q:[]},
-{t:'الوحدة 6: السلام العالمي',l:[{n:'6-1 تطور فكرة السلام',d:'سيتم إضافة الشرح...'},{n:'6-2 عقبات السلام',d:'سيتم إضافة الشرح...'},{n:'6-3 منظمات حفظ السلام',d:'سيتم إضافة الشرح...'},{n:'6-4 دور مصر للسلام',d:'سيتم إضافة الشرح...'}],q:[]}
-]},
-'📘 اللغة العربية':{branches:true,u:[
-{t:'⚖️ النحو',l:[{n:'الأسماء الخمسة',d:'سيتم إضافة الشرح...'},{n:'الممنوع من الصرف',d:'سيتم إضافة الشرح...'},{n:'النعت والبدل والعطف',d:'سيتم إضافة الشرح...'},{n:'لا النافية للجنس والتمييز',d:'سيتم إضافة الشرح...'},{n:'المقصور والمنقوص والممدود',d:'سيتم إضافة الشرح...'},{n:'همزة القطع وألف الوصل',d:'سيتم إضافة الشرح...'}],q:[{q:'شرط إعراب الأسماء الخمسة بالحروف:',o:['مفردة ومضافة لغير ياء المتكلم','مثناة','مضافة لياء المتكلم','جمع تكسير'],e:'تُرفع بالواو وتُنصب بالألف وتُجر بالياء.'},{q:'كلمة "مساجد" ممنوعة من الصرف لأنها:',o:['صيغة منتهى الجموع','علم مؤنث','صفة على وزن أفعل','مختومة بألف تأنيث'],e:'جمع تكسير بعد ألفه حرفان.'},{q:'اسم "لا النافية للجنس" المفرد:',o:['مبني على ما يُنصب به','مرفوع','مجرور','منصوب بالفتحة'],e:'المفرد يُبنى في محل نصب.'},{q:'كلمة "الفتى" اسم:',o:['مقصور','منقوص','ممدود','صحيح الآخر'],e:'ينتهي بألف لازمة مفتوح ما قبلها.'}]},
-{t:'🎨 البلاغة ومهارات التحليل',l:[{n:'الخبر والإنشاء والمجاز المرسل',d:'سيتم إضافة الشرح...'},{n:'المحسنات والإيجاز والإطناب',d:'سيتم إضافة الشرح...'},{n:'التجربة الشعرية وتحليل النص',d:'سيتم إضافة الشرح...'}],q:[{q:'"رأيت القمر يبتسم" نوع الصورة:',o:['استعارة مكنية','تشبيه بليغ','مجاز مرسل','تشبيه مجمل'],e:'شبه القمر بإنسان يبتسم.'},{q:'الجمع بين المعنى وضده يُسمى:',o:['طباقاً','جناساً','سجعاً','تورية'],e:'الطباق يوضح المعنى.'}]},
-{t:'📖 القراءة والنصوص والأدب',l:[{n:'العلم بين القانون والضمير / الخلق جوهر الفضيلة',d:'سيتم إضافة الشرح...'},{n:'سلطان الكلمة الرقمية / حقوق الإنسان',d:'سيتم إضافة الشرح...'}],q:[]},
-{t:'📚 القصة: من روائع الأدب العربي',l:[{n:'حكايات الغريب / عودة الروح / كفاح طيبة',d:'سيتم إضافة الشرح...'},{n:'الأرض / شمس وليل / العبرات / وا إسلاماه / عبقرية عمر',d:'سيتم إضافة الشرح...'}],q:[{q:'مؤلف رواية "كفاح طيبة":',o:['نجيب محفوظ','توفيق الحكيم','عباس العقاد','المنفلوطي'],e:'نجيب محفوظ.'}]}
-]},
-'🌍 اللغة الأجنبية الأولى':{branches:true,u:[
-{t:'📚 الوحدات (Units 1 - 5)',l:[{n:'Unit 1: Living Well in a Complex World',d:'سيتم إضافة الشرح...'},{n:'Unit 2: Leisure Time',d:'سيتم إضافة الشرح...'},{n:'Unit 3: Echoes of the Past',d:'سيتم إضافة الشرح...'},{n:'Unit 4: Digital Consumption',d:'سيتم إضافة الشرح...'},{n:'Unit 5: The Greenhouse Effect',d:'سيتم إضافة الشرح...'}],q:[{q:'The greenhouse effect causes global _____ to rise.',o:['temperatures','populations','prices','oceans'],e:'يرفع درجات الحرارة.'}]},
-{t:'✍️ القواعد (Grammar)',l:[{n:'Unit 1: حالات If الشرطية',d:'سيتم إضافة الشرح...'},{n:'Unit 2: Gerunds & Infinitives',d:'سيتم إضافة الشرح...'},{n:'Unit 3 & 4: الماضي والمضارع التام',d:'سيتم إضافة الشرح...'},{n:'Unit 5: الأفعال الناقصة والسببية',d:'سيتم إضافة الشرح...'}],q:[{q:'If you _____ well, you feel energetic.',o:['sleep','slept','had slept','sleeping'],e:'الحالة الصفرية.'},{q:'She decided _____ a new language.',o:['to learn','learning','learn','learned'],e:'decide + to + inf.'},{q:'He _____ in Cairo since 2018.',o:['has lived','lived','lives','was living'],e:'since تدل على المضارع التام.'}]},
-{t:'📖 القصة (The Lost World)',l:[{n:'Chapters 1 - 5',d:'سيتم إضافة الشرح...'},{n:'Chapters 6 - 10',d:'سيتم إضافة الشرح...'}],q:[{q:'Main scientist in "The Lost World":',o:['Professor Challenger','Malone','Lord Roxton','McArdle'],e:'البروفيسور تشالنجر.'}]}
-]},
-'💰 الثقافة المالية':{u:[{t:'الوحدة 1: مبادئ الثقافة المالية',l:[{n:'1-1 المال والادخار',d:'سيتم إضافة الشرح...'},{n:'1-2 الميزانية والبنوك والاستثمار',d:'سيتم إضافة الشرح...'}],q:[{q:'الخطوة الأولى لإدارة الأموال:',o:['إعداد ميزانية','الإنفاق العشوائي','الاقتراض','تجاهل الادخار'],e:'الميزانية تنظم الدخل.'}]}]},
-'🧪 الكيمياء':{u:[{t:'الفصل 1 و 2: حالات المادة والاتزان',l:[{n:'الغازات والمحاليل والكهربية والاتزان',d:'سيتم إضافة الشرح...'}],q:[{q:'استجابة النظام المتزن لأي تغير:',o:['مبدأ لوشاتلييه','فاراداي','قانون هس','أفوجادرو'],e:'يفسر إزاحة الاتزان.'}]},{t:'الفصل 3 و 4: غير العضوية والعضوية',l:[{n:'العناصر الانتقالية والهيدروكربونات',d:'سيتم إضافة الشرح...'}],q:[]}]},
-'💻 البرمجة والذكاء الاصطناعي':{u:[{t:'الترم الأول (الوحدات 1 - 4)',l:[{n:'تكنولوجيا المعلومات، الأمن السيبراني، تطبيقات وتصميم الويب',d:'سيتم إضافة الشرح...'}],q:[]},{t:'الترم الثاني (الوحدات 5 - 7)',l:[{n:'جمع وتحليل البيانات والتعلم الآلي',d:'سيتم إضافة الشرح...'}],q:[{q:'تجهيز البيانات وإزالة الأخطاء:',o:['تنظيف البيانات','نشر الموقع','تصميم الواجهة','المخاطر'],e:'تضمن دقة التحليل.'}]}]},
-'💼 إدارة الأعمال':{u:[{t:'الوحدة 1 و 2: مبادئ الإدارة والتخطيط',l:[{n:'وظائف الإدارة والتسويق والموارد البشرية',d:'سيتم إضافة الشرح...'}],q:[{q:'أولى وظائف العملية الإدارية:',o:['التخطيط','التنظيم','التوجيه','الرقابة'],e:'التخطيط يسبق التنفيذ.'}]}]},
-'🧠 علم النفس':{u:[{t:'الوحدة 1 و 2: أسس علم النفس والدوافع',l:[{n:'نشأة علم النفس، الدوافع، الانفعالات، والإدراك',d:'سيتم إضافة الشرح...'}],q:[{q:'مؤسس أول معمل لعلم النفس التجريبي:',o:['فيلهلم فونت','فرويد','بافلوف','بياجيه'],e:'أسسه فونت 1879م.'}]}]}
+'🏛️ التاريخ الوطني':{u:[{t:'الوحدة 1: مصر بين الماضي والحاضر',l:[{n:'1-1 بناء الدولة المصرية',d:'سيتم إضافة الشرح...'}],q:[{q:'العامل الحاسم في التحول من تجمعات سكانية إلى دولة:',o:['سلطة مركزية','جيش قوي','زيادة السكان','موقع جغرافي'],e:'السلطة المركزية الموحدة.'}]}]},
+'📘 اللغة العربية':{u:[{t:'الوحدة الأولى',l:[{n:'الدرس الأول',d:'سيتم إضافة الشرح...'}],q:[]}]},
+'🌍 اللغة الأجنبية الأولى':{u:[{t:'Unit 1',l:[{n:'Lesson 1',d:'سيتم إضافة الشرح...'}],q:[]}]},
+'💰 الثقافة المالية':{u:[{t:'الوحدة الأولى',l:[{n:'أساسيات الادخار',d:'سيتم إضافة الشرح...'}],q:[]}]},
+'⚡ الفيزياء':{u:[{t:'الوحدة الأولى',l:[{n:'الحركة الموجية',d:'سيتم إضافة الشرح...'}],q:[]}]},
+'📐 الرياضيات':{u:[{t:'الوحدة الأولى',l:[{n:'الدوال الحقيقية',d:'سيتم إضافة الشرح...'}],q:[]}]},
+'🧪 الكيمياء':{u:[{t:'الوحدة الأولى',l:[{n:'بنية الذرة',d:'سيتم إضافة الشرح...'}],q:[]}]},
+'💻 البرمجة والذكاء الاصطناعي':{u:[{t:'الوحدة الأولى',l:[{n:'مقدمة في الذكاء الاصطناعي',d:'سيتم إضافة الشرح...'}],q:[]}]},
+'🧾 المحاسبة':{u:[{t:'الوحدة الأولى',l:[{n:'المعادلة المحاسبية',d:'سيتم إضافة الشرح...'}],q:[]}]},
+'💼 إدارة الأعمال':{u:[{t:'الوحدة الأولى',l:[{n:'مبادئ الإدارة',d:'سيتم إضافة الشرح...'}],q:[]}]},
+'🧠 علم النفس':{u:[{t:'الوحدة الأولى',l:[{n:'نشأة علم النفس',d:'سيتم إضافة الشرح...'}],q:[]}]},
+'🗣️ اللغة الأجنبية الثانية':{u:[{t:'Unité 1',l:[{n:'Leçon 1',d:'سيتم إضافة الشرح...'}],q:[]}]}
 };
 let _s=JSON.parse(localStorage.getItem('ofoq_v4')||'null');let db=(_s&&Object.keys(_s).length)?_s:defaultDB;
 function save(){localStorage.setItem('ofoq_v4',JSON.stringify(db))}
 function shuffle(a){return a.map(v=>({v,r:Math.random()})).sort((x,y)=>x.r-y.r).map(z=>z.v)}
 function show(i){['p1','p2','p3','p4','p5','p6','pAdm'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById(i).classList.remove('hide');window.scrollTo(0,0)}
-function go2(){let n=document.getElementById('uname').value.trim();if(!n){alert('اكتب اسمك أولاً!');return}let logs=JSON.parse(localStorage.getItem('ofoq_logs')||'[]');logs.unshift({name:n,time:new Date().toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'})});localStorage.setItem('ofoq_logs',JSON.stringify(logs));document.getElementById('hi').innerText='أهلاً يا '+n+' 👋';show('p2')}
-function go3(t){document.getElementById('tn').innerText=t;let c=document.getElementById('cl');c.innerHTML='';cs.forEach(m=>{let b=document.createElement('button');b.className='btn bs';b.innerText=m;b.onclick=()=>{cur=m;document.getElementById('sn').innerText=m;show('p4')};c.appendChild(b)});let s=document.getElementById('sl');s.innerHTML='';sd[t].forEach(m=>{let b=document.createElement('button');b.className='btn bp';b.innerText=m;b.onclick=()=>{cur=m;document.getElementById('sn').innerText=m;show('p4')};s.appendChild(b)});show('p3')}
-function openExp(){document.getElementById('et').innerText='📖 شرح: '+cur;let b=document.getElementById('ec');b.innerHTML='';let d=db[cur];if(d&&d.branches){b.innerHTML='<p>اختر الفرع لعرض الدروس:</p>';d.u.forEach((u,idx)=>{let btn=document.createElement('button');btn.className='btn bs';btn.innerText=u.t;btn.onclick=()=>showBranch(idx);b.appendChild(btn)})}else if(d&&d.u){d.u.forEach((u,uIdx)=>{b.innerHTML+=`<div class="ut">${u.t}</div>`;u.l.forEach((x,lIdx)=>{b.innerHTML+=`<div class="cd">${isAdmin?`<button class="del" onclick="delLesson(${uIdx},${lIdx})">حذف 🗑️</button>`:''}<b>📌 ${x.n}</b><br><span style="color:#475569">${x.d}</span></div>`})})}else{b.innerHTML='<p>لا توجد دروس مضافة بعد.</p>'}show('p5')}
-function showBranch(idx){let u=db[cur].u[idx];document.getElementById('et').innerText=u.t;let b=document.getElementById('ec');b.innerHTML=`<button class="btn bb" style="margin-bottom:12px" onclick="openExp()">⬅️ رجوع لأقسام المادة</button>`;u.l.forEach((x,lIdx)=>{b.innerHTML+=`<div class="cd">${isAdmin?`<button class="del" onclick="delLesson(${idx},${lIdx},true)">حذف 🗑️</button>`:''}<b>📌 ${x.n}</b><br><span style="color:#475569">${x.d}</span></div>`})}
-function openExm(){document.getElementById('xt').innerText='📝 امتحانات: '+cur;let b=document.getElementById('xc');b.innerHTML='';let d=db[cur];if(!d||!d.u){b.innerHTML='<p>جاري إضافة الامتحانات قريباً ⏳</p>';show('p6');return}b.innerHTML='<p>اختر الجزئية أو الوحدة لبدء الامتحان:</p>';d.u.forEach((u,idx)=>{let btn=document.createElement('button');btn.className='btn bs';btn.innerText=`${u.t} (${u.q?u.q.length:0} سؤال)`;btn.onclick=()=>startUnitExam(idx);b.appendChild(btn)});show('p6')}
+function toggleSide(){document.getElementById('sdPanel').classList.toggle('open');document.getElementById('ov').classList.toggle('show');updSt()}
+function go2(){let n=document.getElementById('uname').value.trim();if(!n){alert('اكتب اسمك أولاً!');return}let logs=JSON.parse(localStorage.getItem('ofoq_logs')||'[]');logs.unshift({name:n,time:new Date().toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'})});localStorage.setItem('ofoq_logs',JSON.stringify(logs));document.getElementById('hi').innerText='أهلاً يا '+n+' 👋';document.getElementById('sName').innerText=n+' 👋';show('p2')}
+function go3(t){document.getElementById('tn').innerText=t;document.getElementById('sTrack').innerText=t;let c=document.getElementById('cl');c.innerHTML='';cs.forEach(m=>{let b=document.createElement('button');b.className='btn bs';b.innerText=m;b.onclick=()=>{cur=m;document.getElementById('sn').innerText=m;show('p4')};c.appendChild(b)});let s=document.getElementById('sl');s.innerHTML='';sd[t].forEach(m=>{let b=document.createElement('button');b.className='btn bp';b.innerText=m;b.onclick=()=>{cur=m;document.getElementById('sn').innerText=m;show('p4')};s.appendChild(b)});show('p3')}
+function openExp(){document.getElementById('et').innerText='📖 شرح: '+cur;let b=document.getElementById('ec');b.innerHTML='';let d=db[cur];if(d&&d.u){d.u.forEach((u,uIdx)=>{b.innerHTML+=`<div class="ut">${u.t}</div>`;u.l.forEach((x,lIdx)=>{b.innerHTML+=`<div class="cd">${isAdmin?`<button class="del" onclick="delLesson(${uIdx},${lIdx})">حذف 🗑️</button>`:''}<b>📌 ${x.n}</b><br><span style="color:#475569">${x.d}</span></div>`})})}else{b.innerHTML='<p>لا توجد دروس مضافة بعد.</p>'}show('p5')}
+function openExm(){document.getElementById('xt').innerText='📝 امتحانات: '+cur;let b=document.getElementById('xc');b.innerHTML='';let d=db[cur];if(!d||!d.u){b.innerHTML='<p>قريباً ⏳</p>';show('p6');return}b.innerHTML='<p>اختر الوحدة لبدء الامتحان:</p>';d.u.forEach((u,idx)=>{let btn=document.createElement('button');btn.className='btn bs';btn.innerText=`${u.t} (${u.q?u.q.length:0} سؤال)`;btn.onclick=()=>startUnitExam(idx);b.appendChild(btn)});show('p6')}
 function startUnitExam(uIdx){curUnitIdx=uIdx;qIdx=0;qScore=0;let raw=db[cur].u[uIdx].q||[];curExam=shuffle(raw).slice(0,20);renderQ()}
-function renderQ(){let b=document.getElementById('xc');b.innerHTML='';if(!curExam.length){b.innerHTML='<p>لا توجد أسئلة في هذه الجزئية بعد. يمكنك إضافتها من الإدارة!</p><button class="btn bb" onclick="openExm()">رجوع</button>';return}if(qIdx>=curExam.length){b.innerHTML=`<div class="qc" style="text-align:center"><h2>انتهى الامتحان 🎉</h2><p style="font-size:18px;color:#166534;font-weight:bold">نتيجتك: ${qScore} من ${curExam.length}</p><button class="btn" onclick="startUnitExam(${curUnitIdx})">إعادة بترتيب مختلف 🔄</button><button class="btn bb" onclick="openExm()">اختيار جزئية أخرى</button></div>`;return}let item=curExam[qIdx],answered=false,correctText=item.o[0],mixedOpts=shuffle(item.o);b.innerHTML=`<div class="prog">السؤال ${qIdx+1} من ${curExam.length}</div>`;let c=document.createElement('div');c.className='qc';c.innerHTML=`${isAdmin?`<button class="del" onclick="delQ('${item.q.replace(/'/g,"\\'")}')">حذف السؤال 🗑️</button>`:''}<b>❓ ${item.q}</b>`;let n=document.createElement('p');n.style.cssText='color:#166534;font-weight:bold;margin-top:8px;display:none';n.innerText='💡 '+item.e;let nxt=document.createElement('button');nxt.className='btn hide';nxt.innerText=(qIdx+1<curExam.length)?'السؤال التالي ⬅️':'عرض النتيجة النهائية 🏆';nxt.onclick=()=>{qIdx++;renderQ()};mixedOpts.forEach(opt=>{let btn=document.createElement('button');btn.className='ob';btn.innerText=opt;btn.onclick=()=>{if(answered)return;answered=true;if(opt===correctText){btn.style.background='#bbf7d0';qScore++}else{btn.style.background='#fecaca'}n.style.display='block';nxt.classList.remove('hide')};c.appendChild(btn)});c.appendChild(n);b.appendChild(c);b.appendChild(nxt)}
-function openAdm(){let p=prompt('أدخلي كلمة مرور الإدارة:');if(p==='areg2026'){isAdmin=true;let s=document.getElementById('admSub');s.innerHTML='';Object.keys(db).forEach(k=>s.innerHTML+=`<option value="${k}">${k}</option>`);fillUnits();renderVisitors();show('pAdm')}else if(p!==null)alert('كلمة المرور غير صحيحة!')}
+function renderQ(){let b=document.getElementById('xc');b.innerHTML='';if(!curExam.length){b.innerHTML='<p>لا توجد أسئلة بعد.</p><button class="btn bb" onclick="openExm()">رجوع</button>';return}if(qIdx>=curExam.length){let st=JSON.parse(localStorage.getItem('ofoq_st')||'{"e":0,"c":0,"t":0,"p":0}');st.e++;st.c+=qScore;st.t+=curExam.length;localStorage.setItem('ofoq_st',JSON.stringify(st));b.innerHTML=`<div class="qc" style="text-align:center"><h2>انتهى الامتحان 🎉</h2><p style="font-size:18px;color:#166534;font-weight:bold">نتيجتك: ${qScore} من ${curExam.length}</p><button class="btn" onclick="startUnitExam(${curUnitIdx})">إعادة 🔄</button><button class="btn bb" onclick="openExm()">رجوع</button></div>`;return}let item=curExam[qIdx],ans=false,cor=item.o[0],mix=shuffle(item.o);b.innerHTML=`<div class="prog">السؤال ${qIdx+1} من ${curExam.length}</div>`;let c=document.createElement('div');c.className='qc';c.innerHTML=`${isAdmin?`<button class="del" onclick="delQ('${item.q.replace(/'/g,"\\'")}')">حذف 🗑️</button>`:''}<b>❓ ${item.q}</b>`;let n=document.createElement('p');n.style.cssText='color:#166534;font-weight:bold;margin-top:8px;display:none';n.innerText='💡 '+item.e;let nxt=document.createElement('button');nxt.className='btn hide';nxt.innerText=(qIdx+1<curExam.length)?'التالي ⬅️':'النتيجة 🏆';nxt.onclick=()=>{qIdx++;renderQ()};mix.forEach(opt=>{let btn=document.createElement('button');btn.className='ob';btn.innerText=opt;btn.onclick=()=>{if(ans)return;ans=true;if(opt===cor){btn.style.background='#bbf7d0';qScore++}else{btn.style.background='#fecaca'}n.style.display='block';nxt.classList.remove('hide')};c.appendChild(btn)});c.appendChild(n);b.appendChild(c);b.appendChild(nxt)}
+function openAdm(){let p=prompt('كلمة مرور الإدارة:');if(p==='areg2026'){isAdmin=true;let s=document.getElementById('admSub');s.innerHTML='';Object.keys(db).forEach(k=>s.innerHTML+=`<option value="${k}">${k}</option>`);fillUnits();renderVisitors();show('pAdm')}else if(p!==null)alert('خطأ!')}
 function fillUnits(){let sub=document.getElementById('admSub').value,u=document.getElementById('admUnit');u.innerHTML='';db[sub].u.forEach((x,i)=>u.innerHTML+=`<option value="${i}">${x.t}</option>`)}
-function addLesson(){let sub=document.getElementById('admSub').value,uIdx=document.getElementById('admUnit').value,n=document.getElementById('newLTitle').value.trim(),d=document.getElementById('newLText').value.trim();if(!n)return alert('اكتبي عنوان الدرس!');db[sub].u[uIdx].l.push({n,d:d||'سيتم إضافة الشرح قريباً...'});save();document.getElementById('newLTitle').value='';document.getElementById('newLText').value='';alert('تمت إضافة الدرس بنجاح 🎉')}
-function addQ(){let sub=document.getElementById('admSub').value,uIdx=document.getElementById('admUnit').value,q=document.getElementById('newQ').value.trim(),o0=document.getElementById('opt0').value.trim(),o1=document.getElementById('opt1').value.trim(),o2=document.getElementById('opt2').value.trim(),e=document.getElementById('newExp').value.trim();if(!q||!o0||!o1)return alert('اكتبي السؤال واختيارين على الأقل!');db[sub].u[uIdx].q.push({q,o:[o0,o1,o2].filter(Boolean),e:e||'إجابة صحيحة.'});save();['newQ','opt0','opt1','opt2','newExp'].forEach(id=>document.getElementById(id).value='');alert('تمت إضافة السؤال بنجاح 🎉')}
-function delLesson(uIdx,lIdx,inBr){if(confirm('حذف هذا الدرس؟')){db[cur].u[uIdx].l.splice(lIdx,1);save();inBr?showBranch(uIdx):openExp()}}
-function delQ(qTxt){if(confirm('حذف هذا السؤال؟')){let arr=db[cur].u[curUnitIdx].q;let idx=arr.findIndex(x=>x.q===qTxt);if(idx>-1)arr.splice(idx,1);save();startUnitExam(curUnitIdx)}}
-function renderVisitors(){let logs=JSON.parse(localStorage.getItem('ofoq_logs')||'[]');document.getElementById('vCount').innerText=logs.length;let box=document.getElementById('vList');box.innerHTML=logs.length?logs.map(x=>`<div class="cd" style="padding:7px 10px">👤 <b>${x.name}</b> <span style="float:left;color:#64748b;font-size:11px">${x.time}</span></div>`).join(''):'<p>لم يدخل أحد بعد.</p>'}
-function clearVisitors(){if(confirm('مسح سجل الأسماء؟')){localStorage.removeItem('ofoq_logs');renderVisitors()}}
-function resetAll(){if(confirm('استعادة كل البيانات الأصلية؟')){localStorage.removeItem('ofoq_v4');location.reload()}}
-let pomoSec=1500,pomoInt=null,isBreak=false;
-function togglePanel(id){['pomoBox','statBox'].forEach(x=>{if(x!==id)document.getElementById(x).classList.add('hide')});document.getElementById(id).classList.toggle('hide');if(id==='statBox')updateStats()}
-function updPomo(){let m=String(Math.floor(pomoSec/60)).padStart(2,'0'),s=String(pomoSec%60).padStart(2,'0');document.getElementById('pomoDisplay').innerText=m+':'+s}
-function startPomo(){if(pomoInt)return;pomoInt=setInterval(()=>{if(pomoSec>0){pomoSec--;updPomo()}else{pausePomo();if(!isBreak){let st=JSON.parse(localStorage.getItem('ofoq_stats')||'{"e":0,"c":0,"t":0,"p":0}');st.p++;localStorage.setItem('ofoq_stats',JSON.stringify(st));alert('عاش! خلصت جلسة تركيز 🎉 خدي 5 دقايق راحة')}else{alert('خلصت الراحة! يلا نكمّل 💪')}switchPomo()}},1000)}
-function pausePomo(){clearInterval(pomoInt);pomoInt=null}
-function resetPomo(){pausePomo();pomoSec=isBreak?300:1500;updPomo()}
-function switchPomo(){isBreak=!isBreak;document.getElementById('pomoMode').innerText=isBreak?'وقت الراحة (5 دقائق)':'جلسة تركيز (25 دقيقة)';resetPomo()}
-function updateStats(){let st=JSON.parse(localStorage.getItem('ofoq_stats')||'{"e":0,"c":0,"t":0,"p":0}');document.getElementById('stExams').innerText=st.e;document.getElementById('stAvg').innerText=st.t?Math.round((st.c/st.t)*100)+'%':'0%';document.getElementById('stPomo').innerText=st.p}
-const _oldGo2=go2;go2=function(){_oldGo2();let n=document.getElementById('uname').value.trim();if(n){document.getElementById('navUser').innerText='| '+n;document.getElementById('statName').innerText='إحصائيات: '+n}};
-const _oldRenderQ=renderQ;renderQ=function(){let done=qIdx>=curExam.length&&curExam.length>0;_oldRenderQ();if(done){let st=JSON.parse(localStorage.getItem('ofoq_stats')||'{"e":0,"c":0,"t":0,"p":0}');st.e++;st.c+=qScore;st.t+=curExam.length;localStorage.setItem('ofoq_stats',JSON.stringify(st))}};
+function addLesson(){let sub=document.getElementById('admSub').value,uIdx=document.getElementById('admUnit').value,n=document.getElementById('newLTitle').value.trim(),d=document.getElementById('newLText').value.trim();if(!n)return alert('اكتبي العنوان!');db[sub].u[uIdx].l.push({n,d:d||'سيتم إضافة الشرح...'});save();document.getElementById('newLTitle').value='';document.getElementById('newLText').value='';alert('تمت الإضافة 🎉')}
+function addQ(){let sub=document.getElementById('admSub').value,uIdx=document.getElementById('admUnit').value,q=document.getElementById('newQ').value.trim(),o0=document.getElementById('opt0').value.trim(),o1=document.getElementById('opt1').value.trim(),o2=document.getElementById('opt2').value.trim(),e=document.getElementById('newExp').value.trim();if(!q||!o0||!o1)return alert('اكتبي السؤال واختيارين!');db[sub].u[uIdx].q.push({q,o:[o0,o1,o2].filter(Boolean),e:e||'إجابة صحيحة.'});save();['newQ','opt0','opt1','opt2','newExp'].forEach(id=>document.getElementById(id).value='');alert('تمت الإضافة 🎉')}
+function delLesson(uIdx,lIdx){if(confirm('حذف؟')){db[cur].u[uIdx].l.splice(lIdx,1);save();openExp()}}
+function delQ(qTxt){if(confirm('حذف؟')){let arr=db[cur].u[curUnitIdx].q,idx=arr.findIndex(x=>x.q===qTxt);if(idx>-1)arr.splice(idx,1);save();startUnitExam(curUnitIdx)}}
+function renderVisitors(){let logs=JSON.parse(localStorage.getItem('ofoq_logs')||'[]');document.getElementById('vCount').innerText=logs.length;document.getElementById('vList').innerHTML=logs.length?logs.map(x=>`<div class="cd" style="padding:7px 10px">👤 <b>${x.name}</b> <span style="float:left;color:#64748b;font-size:11px">${x.time}</span></div>`).join(''):'لا يوجد زوار بعد.'}
+function clearVisitors(){if(confirm('مسح؟')){localStorage.removeItem('ofoq_logs');renderVisitors()}}
+function resetAll(){if(confirm('استعادة الأصل؟')){localStorage.removeItem('ofoq_v4');location.reload()}}
+function exportData(){let txt='const defaultDB='+JSON.stringify(db)+';';navigator.clipboard.writeText(txt).then(()=>alert('تم نسخ بياناتك! ابعتيها لي هنا عشان أركبها في الكود وتظهر لكل صحابك.')).catch(()=>prompt('انسخي ده:',txt))}
+let pSec=1500,pInt=null,isBrk=false;
+function updP(){document.getElementById('pDisp').innerText=String(Math.floor(pSec/60)).padStart(2,'0')+':'+String(pSec%60).padStart(2,'0')}
+function getM(){return{w:Math.max(1,parseInt(document.getElementById('wMin').value)||25),b:Math.max(1,parseInt(document.getElementById('bMin').value)||5)}}
+function beep(){try{let c=new(window.AudioContext||window.webkitAudioContext)();[523,659,784].forEach((f,i)=>{let o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.setValueAtTime(0.18,c.currentTime+i*0.18);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+i*0.18+0.4);o.connect(g);g.connect(c.destination);o.start(c.currentTime+i*0.18);o.stop(c.currentTime+i*0.18+0.4)})}catch(e){}}
+function startP(){if(pInt)return;pInt=setInterval(()=>{if(pSec>0){pSec--;updP()}else{pauseP();beep();if(!isBrk){let st=JSON.parse(localStorage.getItem('ofoq_st')||'{"e":0,"c":0,"t":0,"p":0}');st.p++;localStorage.setItem('ofoq_st',JSON.stringify(st));updSt();alert('عاش! خلصت جلسة تركيز 🎉')}else alert('خلصت الراحة! يلا نكمّل 💪');switchP()}},1000)}
+function pauseP(){clearInterval(pInt);pInt=null}
+function resetP(){pauseP();let m=getM();pSec=(isBrk?m.b:m.w)*60;updP()}
+function switchP(){isBrk=!isBrk;let m=getM();document.getElementById('pMode').innerText=isBrk?`وقت الراحة (${m.b}د)`:`جلسة تركيز (${m.w}د)`;resetP()}
+function applyP(){isBrk=false;let m=getM();document.getElementById('pMode').innerText=`جلسة تركيز (${m.w}د)`;resetP()}
+function updSt(){let st=JSON.parse(localStorage.getItem('ofoq_st')||'{"e":0,"c":0,"t":0,"p":0}');document.getElementById('stEx').innerText=st.e;document.getElementById('stAv').innerText=st.t?Math.round((st.c/st.t)*100)+'%':'0%';document.getElementById('stPm').innerText=st.p}
 </script>
 </body>
 </html>
