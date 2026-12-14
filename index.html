@@ -4,31 +4,43 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>أُفُق | منصة أريج</title>
+  <link href="https://googleapis.com" rel="stylesheet">
 <style>
-body{font-family:Tahoma,sans-serif;background:#eef2ff;margin:0;padding:15px;text-align:center;color:#1e293b}
-.box{background:#fff;max-width:520px;margin:20px auto;padding:22px 16px;border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
-h1{color:#4338ca;font-size:21px;margin-bottom:8px}
-p{color:#64748b;font-size:14px;margin-bottom:15px}
-input,select,textarea{width:88%;padding:10px;border:2px solid #cbd5e1;border-radius:10px;font-size:14px;margin-bottom:10px;font-family:inherit}
-.btn{background:#4338ca;color:#fff;border:none;padding:12px;border-radius:11px;font-size:15px;font-weight:bold;cursor:pointer;width:92%;margin:5px 0}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.gc{background:#f8fafc;color:#1e293b;border:2px solid #e2e8f0;padding:18px 8px;border-radius:14px;font-size:14px;font-weight:bold;cursor:pointer}
-.ce{background:#eef2ff;color:#3730a3;border-color:#818cf8;min-height:95px}
-.cx{background:#f0fdf4;color:#166534;border-color:#4ade80;min-height:95px}
-.bs{background:#f8fafc;color:#1e293b;border:1px solid #cbd5e1;text-align:right;padding-right:15px}
-.bp{background:#fefce8;color:#854d0e;border:1px solid #fde047;text-align:right;padding-right:15px}
-.bb{background:#94a3b8;font-size:13px;width:auto;padding:8px 18px;margin-top:12px}
-.del{background:#ef4444;color:#fff;border:none;padding:4px 10px;border-radius:6px;font-size:11px;cursor:pointer;float:left}
+*{box-sizing:border-box}
+body{font-family:'Cairo',Tahoma,sans-serif;background:linear-gradient(135deg,#eef2ff 0%,#e0f2fe 100%);min-height:100vh;margin:0;padding:0 12px 25px;text-align:center;color:#1e293b}
+.nav{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);max-width:540px;margin:0 auto 14px;padding:10px 14px;border-radius:0 0 18px 18px;box-shadow:0 4px 15px rgba(67,56,202,.08);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50}
+.nav-brand{font-weight:800;color:#4338ca;font-size:16px}
+.nav-btns{display:flex;gap:6px;align-items:center}
+.nbtn{background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe;padding:6px 10px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.box{background:#fff;max-width:540px;margin:14px auto;padding:22px 16px;border-radius:22px;box-shadow:0 10px 25px rgba(30,41,59,.07)}
+h1{color:#3730a3;font-size:21px;margin:0 0 8px;font-weight:800}
+p{color:#64748b;font-size:14px;margin:0 0 15px}
+input,select,textarea{width:92%;padding:11px 12px;border:2px solid #e2e8f0;border-radius:12px;font-size:14px;margin-bottom:10px;font-family:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#6366f1}
+.btn{background:linear-gradient(135deg,#4f46e5,#3730a3);color:#fff;border:none;padding:12px;border-radius:13px;font-size:15px;font-weight:700;cursor:pointer;width:92%;margin:5px 0;font-family:inherit;box-shadow:0 4px 12px rgba(79,70,229,.22)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.gc{background:#f8fafc;color:#1e293b;border:2px solid #e2e8f0;padding:18px 8px;border-radius:16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.ce{background:#eef2ff;color:#3730a3;border-color:#a5b4fc;min-height:100px}
+.cx{background:#f0fdf4;color:#166534;border-color:#86efac;min-height:100px}
+.bs{background:#f8fafc;color:#1e293b;border:1px solid #cbd5e1;text-align:right;padding-right:15px;box-shadow:none}
+.bp{background:#fefce8;color:#854d0e;border:1px solid #fde047;text-align:right;padding-right:15px;box-shadow:none}
+.bb{background:#64748b;font-size:13px;width:auto;padding:8px 18px;margin-top:12px;box-shadow:none}
+.del{background:#ef4444;color:#fff;border:none;padding:4px 10px;border-radius:8px;font-size:11px;cursor:pointer;float:left;font-family:inherit}
 .hide{display:none}
-.ut{background:#e0e7ff;color:#3730a3;padding:7px 12px;border-radius:9px;font-weight:bold;font-size:13px;text-align:right;margin:14px 0 6px}
-.cd{background:#f8fafc;border-right:4px solid #4338ca;border-radius:10px;padding:10px 12px;margin-bottom:7px;text-align:right;font-size:13px;line-height:1.6}
-.qc{background:#f0fdf4;padding:15px;border-radius:12px;text-align:right;margin-bottom:10px;border:1px solid #bbf7d0}
-.ob{display:block;width:100%;text-align:right;background:#fff;border:1px solid #cbd5e1;padding:10px;border-radius:8px;margin-top:7px;cursor:pointer;font-size:14px}
-.prog{background:#e2e8f0;color:#1e293b;padding:5px 12px;border-radius:15px;font-size:12px;font-weight:bold;display:inline-block;margin-bottom:10px}
-.ft{margin-top:20px;font-size:12px;color:#64748b}
+.ut{background:#e0e7ff;color:#3730a3;padding:8px 12px;border-radius:10px;font-weight:700;font-size:13px;text-align:right;margin:14px 0 6px}
+.cd{background:#f8fafc;border-right:4px solid #4f46e5;border-radius:12px;padding:11px 13px;margin-bottom:8px;text-align:right;font-size:13px;line-height:1.7}
+.qc{background:#f0fdf4;padding:15px;border-radius:14px;text-align:right;margin-bottom:10px;border:1px solid #bbf7d0}
+.ob{display:block;width:100%;text-align:right;background:#fff;border:1px solid #cbd5e1;padding:10px 12px;border-radius:10px;margin-top:7px;cursor:pointer;font-size:14px;font-family:inherit}
+.prog{background:#e0e7ff;color:#3730a3;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700;display:inline-block;margin-bottom:10px}
+.ft{margin-top:22px;font-size:12px;color:#64748b}
+.st-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}
+.st-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 6px}
+.st-num{font-size:18px;font-weight:800;color:#4338ca}
+.timer-num{font-size:34px;font-weight:800;color:#3730a3;margin:8px 0;letter-spacing:2px}
 </style>
 </head>
 <body>
+<div class="nav"><div class="nav-brand">✨ أُفُق <span id="navUser" style="font-size:12px;color:#64748b;font-weight:600"></span></div><div class="nav-btns"><button class="nbtn" onclick="togglePanel('pomoBox')">⏱️ بومودورو</button><button class="nbtn" onclick="togglePanel('statBox')">📊 إحصائياتي</button></div></div>
 <div id="p1" class="box"><h1>أهلاً بك في منصة أُفُق ✨</h1><p>منهج الصف الثاني الثانوي (البكالوريا المصرية) — اكتب اسمك للبدء</p><input type="text" id="uname" placeholder="اكتب اسمك هنا..." style="text-align:center"><button class="btn" onclick="go2()">ابدأ الآن 🚀</button></div>
 <div id="p2" class="box hide"><h1 id="hi">مرحباً بك!</h1><p>اختر مسارك الدراسي:</p><div class="g2"><button class="gc" onclick="go3('الطب وعلوم الحياة 🧬')">🧬<br>الطب وعلوم الحياة</button><button class="gc" onclick="go3('الهندسة وعلوم الحاسب 💻')">💻<br>الهندسة وعلوم الحاسب</button><button class="gc" onclick="go3('الأعمال 📊')">📊<br>الأعمال</button><button class="gc" onclick="go3('الآداب والفنون 📚')">📚<br>الآداب والفنون</button></div><button class="btn bb" onclick="show('p1')">تغيير الاسم</button></div>
 <div id="p3" class="box hide"><h1 id="tn">المواد المقررة</h1><div id="cl"></div><div id="sl"></div><button class="btn bb" onclick="show('p2')">رجوع للمسارات</button></div>
