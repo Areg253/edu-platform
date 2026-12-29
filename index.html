@@ -370,15 +370,28 @@ hr{border:none;border-top:1px solid var(--line);margin:16px 0}
       <div style="font-size:12px;font-weight:700;color:var(--muted)" id="pMode">وضع المذاكرة</div>
       <div class="t-num" id="pDisp">25:00</div>
     </div>
-    <div style="display:flex;gap:6px;justify-content:center;align-items:center;margin-bottom:10px;font-size:12px">
-      <span>دقائق مخصصة:</span>
-      <input type="number" id="customMin" value="25" min="1" max="180" style="width:62px;padding:5px;margin:0;text-align:center">
-      <button class="chip-btn" onclick="applyCustom()">تطبيق</button>
-    </div>
-    <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
-      <button class="chip-btn solid" id="pToggleBtn" onclick="toggleTimer()">▶️ تشغيل</button>
-      <button class="chip-btn" onclick="resetP()">🔄 تصفير</button>
-    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;align-items:center;margin-top:12px;width:100%;">
+  <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;">
+    <span style="font-size:13px;font-weight:600;opacity:0.9;">دقائق مخصصة:</span>
+    <input id="customMin" type="number" value="25" min="1" max="180"
+      style="width:82px;min-height:42px;padding:8px 12px;border-radius:14px;border:1px solid rgba(255,255,255,0.25);background:rgba(255,255,255,0.08);color:inherit;font-weight:700;font-size:14px;text-align:center;outline:none;" />
+    <button type="button" onclick="applyCustom()"
+      style="min-height:42px;padding:8px 16px;border-radius:14px;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.14);color:inherit;font-weight:700;font-size:13px;cursor:pointer;">
+      تطبيق
+    </button>
+  </div>
+
+  <div style="display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;width:100%;">
+    <button id="pToggleBtn" type="button" onclick="toggleTimer()"
+      style="min-height:46px;padding:10px 26px;border-radius:999px;border:none;background:var(--primary-dark, #2563eb);color:#fff;font-weight:700;font-size:15px;cursor:pointer;transition:transform 0.15s ease, opacity 0.15s ease;">
+      تشغيل ▶
+    </button>
+    <button type="button" onclick="resetP()"
+      style="min-height:46px;padding:10px 22px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font-weight:600;font-size:14px;opacity:0.9;cursor:pointer;">
+      إعادة ⏹
+    </button>
+  </div>
+</div>
   </div>
 </div>
 
