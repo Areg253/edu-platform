@@ -21,8 +21,6 @@
   --ok-bg:#dcfce7;
   --bad:#991b1b;
   --bad-bg:#fee2e2;
-  --warn:#92400e;
-  --warn-bg:#fef3c7;
 }
 *{box-sizing:border-box}
 body{
@@ -59,12 +57,12 @@ body{
   font-weight:700;
   cursor:pointer;
 }
-.chip-btn.solid{background:var(--primary);color:#fff;border-color:var(--primary)}
+.chip-btn:hover{background:#dfeaf6}
 .side{
   position:fixed;
   top:0;
-  right:-320px;
-  width:305px;
+  right:-330px;
+  width:310px;
   max-width:90vw;
   height:100vh;
   background:var(--card);
@@ -104,11 +102,10 @@ body{
   text-align:center;
 }
 .st-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.st-box{background:#fff;padding:9px 6px;border-radius:12px;border:1px solid var(--line)}
-.st-n{font-size:16px;font-weight:800;color:var(--primary-dark)}
-.st-l{font-size:11px;color:var(--muted)}
+.st-box{background:#fff;padding:10px 6px;border-radius:12px;border:1px solid var(--line)}
+.st-n{font-size:17px;font-weight:800;color:var(--primary-dark)}
+.st-l{font-size:11px;color:var(--muted);font-weight:700}
 
-/* شكل التايمر الجديد */
 .timer-ring{
   background:linear-gradient(145deg,var(--soft),var(--accent-soft));
   border:1.5px solid #cde0ee;
@@ -338,17 +335,48 @@ hr{border:none;border-top:1px solid var(--line);margin:16px 0}
 <body>
 
 <div class="topbar">
-  <div class="brand">✨ أُفُق</div>
+  <div class="brand">أُفُق</div>
   <div class="top-actions">
-    <button class="chip-btn" onclick="toggleSide()">⏱️ التايمر والإحصائيات</button>
-    <button class="chip-btn" onclick="openAdm()">⚙️ الإدارة</button>
+    <button class="chip-btn" onclick="openPanel('timer')">التايمر</button>
+    <button class="chip-btn" onclick="openPanel('stats')">الإحصاءات</button>
+    <button class="chip-btn" onclick="openAdm()">الإدارة</button>
   </div>
 </div>
 
-<div class="overlay" id="ov" onclick="toggleSide()"></div>
-<div class="side" id="sdPanel">
-  <button class="close-side" onclick="toggleSide()">✕ إغلاق</button>
-  <h2 style="color:var(--primary-dark);font-size:18px;margin:0 0 12px">لوحة الطالب</h2>
+<div class="overlay" id="ov" onclick="closePanels()"></div>
+
+<!-- لوحة جانبية مستقلة للتايمر فقط -->
+<div class="side" id="timerPanel">
+  <button class="close-side" onclick="closePanels()">إغلاق</button>
+  <h2 style="color:var(--primary-dark);font-size:18px;margin:0 0 12px">مؤقت المذاكرة</h2>
+  <div class="s-card">
+    <div class="preset-row">
+      <button class="preset-btn active" id="preFocus" onclick="setPreset('focus')">مذاكرة (25 د)</button>
+      <button class="preset-btn" id="preBreak" onclick="setPreset('break')">راحة (5 د)</button>
+    </div>
+    <div class="timer-ring">
+      <div style="font-size:12px;font-weight:700;color:var(--muted)" id="pMode">وضع المذاكرة</div>
+      <div class="t-num" id="pDisp">25:00</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:10px;width:100%;">
+      <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;">
+        <span style="font-size:13px;font-weight:600;opacity:0.9;">دقائق مخصصة:</span>
+        <input id="customMin" type="number" value="25" min="1" max="180"
+          style="width:82px;min-height:40px;padding:6px 10px;border-radius:12px;border:1px solid #cbd5e1;background:#fff;color:inherit;font-weight:700;font-size:14px;text-align:center;margin:0;" />
+        <button type="button" class="btn sm" onclick="applyCustom()">تطبيق</button>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;width:100%;">
+        <button id="pToggleBtn" type="button" class="btn" onclick="toggleTimer()">تشغيل</button>
+        <button type="button" class="btn sec" onclick="resetP()">إعادة</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- لوحة جانبية مستقلة للإحصاءات فقط -->
+<div class="side" id="statsPanel">
+  <button class="close-side" onclick="closePanels()">إغلاق</button>
+  <h2 style="color:var(--primary-dark);font-size:18px;margin:0 0 12px">الإحصاءات</h2>
   <div class="s-card">
     <div style="font-weight:800;font-size:15px" id="sName">زائر</div>
     <div style="font-size:12px;color:var(--muted);margin-top:2px" id="sTrack">لم يتم اختيار مسار بعد</div>
@@ -358,47 +386,11 @@ hr{border:none;border-top:1px solid var(--line);margin:16px 0}
       <div class="st-box"><div class="st-n" id="stPm">0</div><div class="st-l">جلسات</div></div>
     </div>
   </div>
-
-  <!-- تايمر بشكل جديد -->
-  <div class="s-card">
-    <div style="font-weight:800;color:var(--primary-dark);font-size:14px">مؤقت المذاكرة</div>
-    <div class="preset-row">
-      <button class="preset-btn active" id="preFocus" onclick="setPreset('focus')">مذاكرة (25 د)</button>
-      <button class="preset-btn" id="preBreak" onclick="setPreset('break')">راحة (5 د)</button>
-    </div>
-    <div class="timer-ring">
-      <div style="font-size:12px;font-weight:700;color:var(--muted)" id="pMode">وضع المذاكرة</div>
-      <div class="t-num" id="pDisp">25:00</div>
-    </div>
-  <div style="display:flex;flex-direction:column;gap:14px;align-items:center;margin-top:12px;width:100%;">
-  <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;">
-    <span style="font-size:13px;font-weight:600;opacity:0.9;">دقائق مخصصة:</span>
-    <input id="customMin" type="number" value="25" min="1" max="180"
-      style="width:82px;min-height:42px;padding:8px 12px;border-radius:14px;border:1px solid rgba(255,255,255,0.25);background:rgba(255,255,255,0.08);color:inherit;font-weight:700;font-size:14px;text-align:center;outline:none;" />
-    <button type="button" onclick="applyCustom()"
-      style="min-height:42px;padding:8px 16px;border-radius:14px;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.14);color:inherit;font-weight:700;font-size:13px;cursor:pointer;outline:none;">
-      تطبيق
-    </button>
-  </div>
-
-  <div style="display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;width:100%;">
-    <button id="pToggleBtn" type="button" onclick="toggleTimer()"
-      style="min-height:46px;padding:10px 26px;border-radius:999px;border:none;outline:none;background:var(--primary-dark, #2563eb);color:#fff;font-weight:700;font-size:15px;cursor:pointer;">
-      تشغيل
-    </button>
-    <button type="button" onclick="resetP()"
-      style="min-height:46px;padding:10px 24px;border-radius:999px;border:none;outline:none;background:rgba(255,255,255,0.14);color:inherit;font-weight:700;font-size:14px;cursor:pointer;">
-      إعادة
-    </button>
-  </div>
-</div> 
-</div>
-  </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
-<!-- 1. صفحة تسجيل الدخول فقط في البداية -->
+<!-- 1. صفحة تسجيل الدخول -->
 <div id="p1" class="box login-box">
   <span class="badge teal">الصف الثاني الثانوي</span>
   <h1>أهلاً بك في منصة أُفُق</h1>
@@ -408,26 +400,26 @@ hr{border:none;border-top:1px solid var(--line);margin:16px 0}
   <button class="btn full" onclick="go2()">دخول إلى المنصة</button>
 </div>
 
-<!-- 2. اختيار المسار (مخفي حتى تسجيل الدخول) -->
+<!-- 2. اختيار المسار -->
 <div id="p2" class="box hide">
   <span class="badge" id="hi">مرحباً بك</span>
   <h1>اختر مسارك الدراسي</h1>
   <p class="sub">كل مسار يضم المواد الأساسية المشتركة مع المواد التخصصية للمسار.</p>
   <div class="g2">
     <button class="track-card" onclick="go3('الطب وعلوم الحياة')">
-      <div class="track-title">🧬 الطب وعلوم الحياة</div>
+      <div class="track-title">الطب وعلوم الحياة</div>
       <div class="track-desc">الفيزياء والرياضيات + المواد الأساسية</div>
     </button>
     <button class="track-card" onclick="go3('الهندسة وعلوم الحاسب')">
-      <div class="track-title">💻 الهندسة وعلوم الحاسب</div>
+      <div class="track-title">الهندسة وعلوم الحاسب</div>
       <div class="track-desc">الكيمياء والبرمجة والذكاء الاصطناعي + الأساسية</div>
     </button>
     <button class="track-card" onclick="go3('الأعمال')">
-      <div class="track-title">📊 الأعمال</div>
+      <div class="track-title">الأعمال</div>
       <div class="track-desc">المحاسبة وإدارة الأعمال + الأساسية</div>
     </button>
     <button class="track-card" onclick="go3('الآداب والفنون')">
-      <div class="track-title">📚 الآداب والفنون</div>
+      <div class="track-title">الآداب والفنون</div>
       <div class="track-desc">علم النفس واللغة الأجنبية الثانية + الأساسية</div>
     </button>
   </div>
@@ -456,11 +448,11 @@ hr{border:none;border-top:1px solid var(--line);margin:16px 0}
   <p class="sub">ماذا تريد أن تفعل الآن؟</p>
   <div class="hub-grid">
     <button class="hub-card" onclick="openExp()">
-      <div style="font-size:17px;font-weight:800;color:var(--primary-dark)">📖 الشرح والدروس</div>
+      <div style="font-size:17px;font-weight:800;color:var(--primary-dark)">الشرح والدروس</div>
       <div style="font-size:13px;color:var(--muted);margin-top:4px">تصفح الوحدات والدروس والملخصات</div>
     </button>
     <button class="hub-card" onclick="openExm()">
-      <div style="font-size:17px;font-weight:800;color:#1f7a70">📝 الامتحان والحل</div>
+      <div style="font-size:17px;font-weight:800;color:#1f7a70">الامتحان والحل</div>
       <div style="font-size:13px;color:var(--muted);margin-top:4px">اختبر نفسك مع التوضيح الفوري للحل</div>
     </button>
   </div>
@@ -487,7 +479,7 @@ hr{border:none;border-top:1px solid var(--line);margin:16px 0}
   </div>
 </div>
 
-<!-- 7. لوحة الإدارة (مخفية ولا تُفتح إلا بكلمة سر) -->
+<!-- 7. لوحة الإدارة -->
 <div id="pAdm" class="box hide">
   <span class="badge">لوحة الإدارة</span>
   <h1>إدارة محتوى المنصة</h1>
@@ -528,28 +520,24 @@ hr{border:none;border-top:1px solid var(--line);margin:16px 0}
   <div id="vList" style="max-height:150px;overflow-y:auto;margin-bottom:14px"></div>
 
   <div class="row-end">
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn sec sm" onclick="exportData()">نسخ بيانات defaultDB</button>
-      <button class="btn bad sm" onclick="resetAll()">استعادة الافتراضي</button>
-    </div>
+    <button class="btn sec sm" onclick="exportData()">نسخ بيانات defaultDB</button>
     <button class="btn sec sm" onclick="exitAdm()">خروج من الإدارة</button>
   </div>
 </div>
 
-<div class="ft">© 2026 منصة أُفُق — إعداد وتطوير: <strong>أريج</strong></div>
+<div class="ft">2026 منصة أُفُق — إعداد وتطوير: <strong>أريج</strong></div>
 
 <script>
-const cs = ['🏛️ التاريخ الوطني', '📘 اللغة العربية', '🌍 اللغة الأجنبية الأولى', '💰 الثقافة المالية'];
+const cs = ['التاريخ الوطني', 'اللغة العربية', 'اللغة الأجنبية الأولى', 'الثقافة المالية'];
 const sd = {
-  'الطب وعلوم الحياة': ['⚡ الفيزياء', '📐 الرياضيات'],
-  'الهندسة وعلوم الحاسب': ['🧪 الكيمياء', '💻 البرمجة والذكاء الاصطناعي'],
-  'الأعمال': ['🧾 المحاسبة', '💼 إدارة الأعمال'],
-  'الآداب والفنون': ['🧠 علم النفس', '🗣️ اللغة الأجنبية الثانية']
+  'الطب وعلوم الحياة': ['الفيزياء', 'الرياضيات'],
+  'الهندسة وعلوم الحاسب': ['الكيمياء', 'البرمجة والذكاء الاصطناعي'],
+  'الأعمال': ['المحاسبة', 'إدارة الأعمال'],
+  'الآداب والفنون': ['علم النفس', 'اللغة الأجنبية الثانية']
 };
 
-/* محتوى تجريبي مضاف لعدة مواد كبداية */
 const defaultDB = {
-  '🏛️ التاريخ الوطني': {
+  'التاريخ الوطني': {
     u: [
       {
         t: 'الوحدة 1: مصر بين الماضي والحاضر',
@@ -564,7 +552,7 @@ const defaultDB = {
       }
     ]
   },
-  '📘 اللغة العربية': {
+  'اللغة العربية': {
     u: [
       {
         t: 'الوحدة الأولى: القراءة والنصوص',
@@ -577,9 +565,9 @@ const defaultDB = {
       }
     ]
   },
-  '🌍 اللغة الأجنبية الأولى': { u: [{ t: 'Unit 1', l: [{ n: 'Lesson 1: Reading & Vocabulary', d: 'Key vocabulary practice and main idea comprehension.' }], q: [] }] },
-  '💰 الثقافة المالية': { u: [{ t: 'الوحدة الأولى: إدارة الموارد', l: [{ n: 'أساسيات الادخار والميزانية', d: 'الفرق بين الحاجات والرغبات وكيفية وضع خطة بسيطة للادخار.' }], q: [] }] },
-  '⚡ الفيزياء': {
+  'اللغة الأجنبية الأولى': { u: [{ t: 'Unit 1', l: [{ n: 'Lesson 1: Reading & Vocabulary', d: 'Key vocabulary practice and main idea comprehension.' }], q: [] }] },
+  'الثقافة المالية': { u: [{ t: 'الوحدة الأولى: إدارة الموارد', l: [{ n: 'أساسيات الادخار والميزانية', d: 'الفرق بين الحاجات والرغبات وكيفية وضع خطة بسيطة للادخار.' }], q: [] }] },
+  'الفيزياء': {
     u: [
       {
         t: 'الوحدة الأولى: الحركة الموجية',
@@ -592,7 +580,7 @@ const defaultDB = {
       }
     ]
   },
-  '📐 الرياضيات': {
+  'الرياضيات': {
     u: [
       {
         t: 'الوحدة الأولى: الدوال الحقيقية',
@@ -605,8 +593,8 @@ const defaultDB = {
       }
     ]
   },
-  '🧪 الكيمياء': { u: [{ t: 'الوحدة الأولى: بنية الذرة', l: [{ n: 'تطور نموذج الذرة وأعداد الكم', d: 'فهم مستويات الطاقة وتوزيع الإلكترونات في الذرة.' }], q: [] }] },
-  '💻 البرمجة والذكاء الاصطناعي': {
+  'الكيمياء': { u: [{ t: 'الوحدة الأولى: بنية الذرة', l: [{ n: 'تطور نموذج الذرة وأعداد الكم', d: 'فهم مستويات الطاقة وتوزيع الإلكترونات في الذرة.' }], q: [] }] },
+  'البرمجة والذكاء الاصطناعي': {
     u: [
       {
         t: 'الوحدة الأولى: مقدمة في الذكاء الاصطناعي',
@@ -619,10 +607,10 @@ const defaultDB = {
       }
     ]
   },
-  '🧾 المحاسبة': { u: [{ t: 'الوحدة الأولى: المعادلة المحاسبية', l: [{ n: 'الأصول والالتزامات وحقوق الملكية', d: 'الأصول = الالتزامات + حقوق الملكية.' }], q: [] }] },
-  '💼 إدارة الأعمال': { u: [{ t: 'الوحدة الأولى: مبادئ الإدارة', l: [{ n: 'وظائف الإدارة الأربع', d: 'التخطيط، التنظيم، التوجيه، والرقابة.' }], q: [] }] },
-  '🧠 علم النفس': { u: [{ t: 'الوحدة الأولى: نشأة علم النفس', l: [{ n: 'مدارس علم النفس ومناهج البحث', d: 'فهم السلوك الإنساني والعمليات العقلية.' }], q: [] }] },
-  '🗣️ اللغة الأجنبية الثانية': { u: [{ t: 'Unité 1', l: [{ n: 'Leçon 1: Se présenter', d: 'Salutations et présentations de base.' }], q: [] }] }
+  'المحاسبة': { u: [{ t: 'الوحدة الأولى: المعادلة المحاسبية', l: [{ n: 'الأصول والالتزامات وحقوق الملكية', d: 'الأصول = الالتزامات + حقوق الملكية.' }], q: [] }] },
+  'إدارة الأعمال': { u: [{ t: 'الوحدة الأولى: مبادئ الإدارة', l: [{ n: 'وظائف الإدارة الأربع', d: 'التخطيط، التنظيم، التوجيه، والرقابة.' }], q: [] }] },
+  'علم النفس': { u: [{ t: 'الوحدة الأولى: نشأة علم النفس', l: [{ n: 'مدارس علم النفس ومناهج البحث', d: 'فهم السلوك الإنساني والعمليات العقلية.' }], q: [] }] },
+  'اللغة الأجنبية الثانية': { u: [{ t: 'Unité 1', l: [{ n: 'Leçon 1: Se présenter', d: 'Salutations et présentations de base.' }], q: [] }] }
 };
 
 let storedDB = JSON.parse(localStorage.getItem('ofoq_v4') || 'null');
@@ -668,10 +656,28 @@ function logoutToLogin() {
   show('p1');
 }
 
-function toggleSide() {
-  document.getElementById('sdPanel').classList.toggle('open');
-  document.getElementById('ov').classList.toggle('show');
-  updSt();
+function closePanels() {
+  document.getElementById('timerPanel').classList.remove('open');
+  document.getElementById('statsPanel').classList.remove('open');
+  document.getElementById('ov').classList.remove('show');
+}
+
+function openPanel(which) {
+  const timerEl = document.getElementById('timerPanel');
+  const statsEl = document.getElementById('statsPanel');
+  const ovEl = document.getElementById('ov');
+
+  const target = which === 'stats' ? statsEl : timerEl;
+  const other = which === 'stats' ? timerEl : statsEl;
+  const wasOpen = target.classList.contains('open');
+
+  other.classList.remove('open');
+  target.classList.toggle('open', !wasOpen);
+  ovEl.classList.toggle('show', !wasOpen);
+
+  if (!wasOpen && which === 'stats') {
+    updSt();
+  }
 }
 
 function go2() {
@@ -681,12 +687,16 @@ function go2() {
     return;
   }
   isAdmin = false;
+  const timeStr = new Date().toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' });
   localStorage.setItem('ofoq_user', name);
   const logs = JSON.parse(localStorage.getItem('ofoq_logs') || '[]');
-  logs.unshift({ name, time: new Date().toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }) });
+  logs.unshift({ name, time: timeStr });
   localStorage.setItem('ofoq_logs', JSON.stringify(logs));
+  window.ofoqLogEvent?.('student_login', { studentName: name, loggedAt: timeStr });
+
   document.getElementById('hi').textContent = 'مرحباً يا ' + name;
   document.getElementById('sName').textContent = name;
+  updSt();
   show('p2');
 }
 
@@ -701,7 +711,7 @@ function go3(track) {
   cs.forEach(sub => {
     const btn = document.createElement('button');
     btn.className = 'sub-btn core';
-    btn.innerHTML = `<span>${sub}</span><span style="color:var(--muted);font-size:12px">فتح ←</span>`;
+    btn.innerHTML = `<span>${sub}</span><span style="color:var(--muted);font-size:12px">فتح</span>`;
     btn.onclick = () => selectSub(sub);
     cl.appendChild(btn);
   });
@@ -711,7 +721,7 @@ function go3(track) {
   (sd[track] || []).forEach(sub => {
     const btn = document.createElement('button');
     btn.className = 'sub-btn spec';
-    btn.innerHTML = `<span>${sub}</span><span style="color:var(--muted);font-size:12px">فتح ←</span>`;
+    btn.innerHTML = `<span>${sub}</span><span style="color:var(--muted);font-size:12px">فتح</span>`;
     btn.onclick = () => selectSub(sub);
     sl.appendChild(btn);
   });
@@ -726,7 +736,7 @@ function selectSub(sub) {
 }
 
 function openExp() {
-  document.getElementById('et').textContent = '📖 شرح: ' + curSub;
+  document.getElementById('et').textContent = 'شرح: ' + curSub;
   const box = document.getElementById('ec');
   box.innerHTML = '';
   const data = db[curSub];
@@ -761,7 +771,7 @@ function openExp() {
       top.style.gap = '8px';
 
       const title = document.createElement('strong');
-      title.textContent = '📌 ' + lesson.n;
+      title.textContent = lesson.n;
       top.appendChild(title);
 
       if (isAdmin) {
@@ -792,7 +802,7 @@ function openExp() {
 }
 
 function openExm() {
-  document.getElementById('xt').textContent = '📝 امتحانات: ' + curSub;
+  document.getElementById('xt').textContent = 'امتحانات: ' + curSub;
   const box = document.getElementById('xc');
   box.innerHTML = '';
   const data = db[curSub];
@@ -811,7 +821,7 @@ function openExm() {
     const count = unit.q ? unit.q.length : 0;
     const btn = document.createElement('button');
     btn.className = 'sub-btn core';
-    btn.innerHTML = `<span>${unit.t}</span><span style="color:var(--primary-dark);font-size:12px">${count} سؤال ←</span>`;
+    btn.innerHTML = `<span>${unit.t}</span><span style="color:var(--primary-dark);font-size:12px">${count} سؤال</span>`;
     btn.onclick = () => startUnitExam(idx);
     box.appendChild(btn);
   });
@@ -852,7 +862,7 @@ function renderQ() {
     res.innerHTML = `
       <div class="badge">انتهى التدريب</div>
       <h2 style="margin:6px 0">نتيجتك: ${qScore} من ${curExam.length} (${pct}%)</h2>
-      <p class="sub">تم تحديث إحصائياتك في قائمة الطالب.</p>
+      <p class="sub">تم تحديث إحصائياتك في لوحة الإحصاءات.</p>
       <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
         <button class="btn" onclick="startUnitExam(${curUnitIdx})">إعادة المحاولة</button>
         <button class="btn sec" onclick="openExm()">اختيار وحدة أخرى</button>
@@ -910,7 +920,7 @@ function renderQ() {
   const nextBtn = document.createElement('button');
   nextBtn.className = 'btn hide';
   nextBtn.style.marginTop = '14px';
-  nextBtn.textContent = (qIdx + 1 < curExam.length) ? 'السؤال التالي ←' : 'عرض النتيجة';
+  nextBtn.textContent = (qIdx + 1 < curExam.length) ? 'السؤال التالي' : 'عرض النتيجة';
   nextBtn.onclick = () => {
     qIdx += 1;
     renderQ();
@@ -951,7 +961,6 @@ function renderQ() {
   box.appendChild(card);
 }
 
-/* الإدارة لا تُفتح إلا بكلمة سر */
 function openAdm() {
   const pass = prompt('كلمة مرور الإدارة:');
   if (pass === 'areg2026') {
@@ -1074,14 +1083,6 @@ function clearVisitors() {
   notify('تم مسح سجل الزوار');
 }
 
-function resetAll() {
-  if (!isAdmin) return;
-  localStorage.removeItem('ofoq_v4');
-  db = structuredClone(defaultDB);
-  fillUnits();
-  notify('تمت استعادة البيانات الافتراضية');
-}
-
 function exportData() {
   if (!isAdmin) return;
   const txt = 'const defaultDB = ' + JSON.stringify(db, null, 2) + ';';
@@ -1091,7 +1092,7 @@ function exportData() {
   );
 }
 
-/* مؤقت المذاكرة بالشكل الجديد */
+/* مؤقت المذاكرة */
 let durationSec = 25 * 60;
 let remainingSec = durationSec;
 let endTimestamp = null;
@@ -1113,7 +1114,7 @@ function stopTimerInterval() {
   clearInterval(pInterval);
   pInterval = null;
   endTimestamp = null;
-  document.getElementById('pToggleBtn').textContent = '▶️ تشغيل';
+  document.getElementById('pToggleBtn').textContent = 'تشغيل';
 }
 
 function setPreset(mode) {
@@ -1174,7 +1175,7 @@ function toggleTimer() {
   } else {
     if (remainingSec <= 0) remainingSec = durationSec;
     endTimestamp = Date.now() + remainingSec * 1000;
-    document.getElementById('pToggleBtn').textContent = '⏸️ إيقاف';
+    document.getElementById('pToggleBtn').textContent = 'إيقاف';
     pInterval = setInterval(tickTimer, 250);
   }
 }
@@ -1186,25 +1187,31 @@ function resetP() {
 }
 
 function updSt() {
+  const savedName = localStorage.getItem('ofoq_user');
+  if (savedName) {
+    document.getElementById('sName').textContent = savedName;
+  }
   const st = JSON.parse(localStorage.getItem('ofoq_st') || '{"e":0,"c":0,"t":0,"p":0}');
   document.getElementById('stEx').textContent = st.e;
   document.getElementById('stAv').textContent = st.t ? Math.round((st.c / st.t) * 100) + '%' : '0%';
   document.getElementById('stPm').textContent = st.p;
 }
 
-/* البدء بصفحة الدخول فقط */
 show('p1');
 updP();
 updSt();
 </script>
-  <script>
+
+<script>
 (function () {
   const DB_URL = "https://ofoq-platform-abae9-default-rtdb.europe-west1.firebasedatabase.app";
   const ADMIN_PASS = "areg2026";
 
   function sendVisitorLog(extraInfo = {}) {
+    const currentUser = localStorage.getItem("ofoq_user") || "";
     const payload = {
       timestamp: new Date().toISOString(),
+      studentName: currentUser,
       page: window.location.href,
       path: window.location.pathname,
       referrer: document.referrer || "direct",
