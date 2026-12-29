@@ -1183,5 +1183,44 @@ show('p1');
 updP();
 updSt();
 </script>
+  <script>
+(function () {
+  const DB_URL = "https://ofoq-platform-abae9-default-rtdb.europe-west1.firebasedatabase.app";
+  const ADMIN_PASS = "areg2026";
+
+  function sendVisitorLog(extraInfo = {}) {
+    const payload = {
+      timestamp: new Date().toISOString(),
+      page: window.location.href,
+      path: window.location.pathname,
+      referrer: document.referrer || "direct",
+      userAgent: navigator.userAgent,
+      language: navigator.language || "",
+      screen: `${window.screen.width}x${window.screen.height}`,
+      ...extraInfo
+    };
+
+    fetch(`${DB_URL}/ofoq_logs.json`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+  }
+
+  window.ofoqLogEvent = function (eventName, details = {}) {
+    sendVisitorLog({ event: eventName, details });
+  };
+
+  window.ofoqCheckAdmin = function (enteredPassword) {
+    return enteredPassword === ADMIN_PASS;
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => sendVisitorLog({ event: "page_visit" }));
+  } else {
+    sendVisitorLog({ event: "page_visit" });
+  }
+})();
+</script>
 </body>
 </html>
